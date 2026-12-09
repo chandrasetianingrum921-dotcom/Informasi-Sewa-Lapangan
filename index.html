@@ -1,0 +1,2981 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PlayCourt Gunungpati — Sewa Lapangan Olahraga Semarang</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            // 057-6 Shamrock Shores (#34704D) — Hijau Lapangan Utama
+            brand: {
+              50: '#eef6f1',
+              100: '#d6e9de',
+              200: '#b0d4c0',
+              300: '#7fb799',
+              400: '#529673',
+              500: '#34704D',
+              600: '#295b3e',
+              700: '#214932',
+              800: '#1b3b29',
+              900: '#163022',
+              950: '#0c1c13',
+            },
+            // 031-5 Blue Cadet (#0E78B8) — Biru Garis Batas Lapangan
+            cadet: {
+              50: '#eef7fd',
+              100: '#d7ecfa',
+              200: '#b4dcf5',
+              300: '#82c4ee',
+              400: '#44a4e3',
+              500: '#0E78B8',
+              600: '#0b6399',
+              700: '#09507c',
+              800: '#0b4367',
+              900: '#0f3956',
+              950: '#0a2438',
+            },
+            // 118-6 Wishful Wisteria (#8C3B43) — Merah Marun Aksen Perimeter
+            wisteria: {
+              50: '#fbf3f4',
+              100: '#f6e4e6',
+              200: '#eed0d3',
+              300: '#e0adb3',
+              400: '#cc7e87',
+              500: '#a8515b',
+              600: '#8C3B43',
+              700: '#753037',
+              800: '#622a30',
+              900: '#53262b',
+              950: '#2d1114',
+            },
+            // 033-6 Deep Lake (#404C5E) — Biru Keabuan Gelap Area Kunci
+            deeplake: {
+              50: '#f4f6f8',
+              100: '#e5e9ef',
+              200: '#ccd4df',
+              300: '#a7b4c6',
+              400: '#7c8da5',
+              500: '#5b6c84',
+              600: '#404C5E',
+              700: '#333d4c',
+              800: '#262e3a',
+              900: '#1b212b',
+              950: '#11151c',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeUp 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-deeplake-50 text-deeplake-900 dark:bg-deeplake-950 dark:text-white font-sans antialiased selection:bg-brand-500 selection:text-white overflow-x-hidden">
+
+  <!-- ==================== TOAST NOTIFICATION CONTAINER ==================== -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- ==================== NAVBAR ==================== -->
+  <header class="sticky top-0 z-40 bg-white/90 dark:bg-deeplake-950/90 backdrop-blur-lg border-b border-deeplake-200/80 dark:border-deeplake-800">
+    <!-- Garis Dekorasi 4 Warna Lapangan (Shamrock Shores • Blue Cadet • Wishful Wisteria • Deep Lake) -->
+    <div class="h-1 w-full flex">
+      <div class="flex-1 bg-brand-500"></div>
+      <div class="flex-1 bg-cadet-500"></div>
+      <div class="flex-1 bg-wisteria-600"></div>
+      <div class="flex-1 bg-deeplake-600"></div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Logo (Ketuk 5x untuk shortcut Login Pengelola) -->
+        <a href="#beranda" onclick="handleLogoSecretTap(event)" class="flex items-center gap-3 group select-none">
+          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-brand-500 via-cadet-500 to-deeplake-600 flex items-center justify-center text-white shadow-lg shadow-brand-500/25 group-hover:scale-105 transition-transform">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <rect x="3" y="5" width="18" height="14" rx="2" />
+              <line x1="12" y1="5" x2="12" y2="19" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+          </div>
+          <div>
+            <span class="text-lg sm:text-xl font-extrabold tracking-tight text-deeplake-900 dark:text-white">Play<span class="text-brand-500">Court</span></span>
+            <span class="block text-[11px] font-medium text-deeplake-500 dark:text-deeplake-300 -mt-1">Gunungpati, Semarang</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-deeplake-600 dark:text-deeplake-200">
+          <a href="#beranda" class="hover:text-brand-500 transition-colors">Beranda</a>
+          <a id="nav-owner-panel-link" href="#owner-panel-section" class="hidden font-bold text-brand-500 dark:text-brand-300 hover:text-brand-600 transition-colors">Panel Kelola</a>
+          <a id="nav-admin-panel-link" href="#admin-panel-section" class="hidden font-bold text-wisteria-600 dark:text-wisteria-300 hover:text-wisteria-500 transition-colors">Panel Admin Web</a>
+          <a href="#lapangan" class="hover:text-brand-500 transition-colors">Daftar Lapangan (11)</a>
+          <a href="#booking" class="hover:text-cadet-500 transition-colors">Hitung Tarif & Booking</a>
+          <a href="#kontak" class="hover:text-brand-500 transition-colors">Kontak & Lokasi</a>
+        </nav>
+
+        <!-- Action Buttons -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <!-- Tombol Satu Pintu untuk Login Admin / Pemilik Lapangan (Beda PIN) -->
+          <button id="account-role-btn" type="button" onclick="openRoleModal()" class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-deeplake-100 hover:bg-deeplake-200 dark:bg-deeplake-800 dark:hover:bg-deeplake-700 border border-deeplake-200 dark:border-deeplake-700 text-deeplake-800 dark:text-white text-xs font-bold transition-colors" title="Login Admin / Pemilik Lapangan">
+            <span id="role-indicator-dot" class="w-2 h-2 rounded-full bg-cadet-500"></span>
+            <span id="role-indicator-label">Login Pengelola</span>
+          </button>
+
+          <!-- Tombol Riwayat Booking -->
+          <button type="button" onclick="openHistoryModal()" class="relative p-2.5 rounded-xl bg-deeplake-100 hover:bg-deeplake-200 dark:bg-deeplake-800 dark:hover:bg-deeplake-700 text-deeplake-700 dark:text-deeplake-100 transition-colors" title="Catatan Booking Anda">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z" />
+            </svg>
+            <span id="booking-badge" class="hidden absolute -top-1 -right-1 w-5 h-5 rounded-full bg-wisteria-600 text-white text-[11px] font-bold flex items-center justify-center shadow">0</span>
+          </button>
+
+          <!-- Tombol Mode Gelap/Terang -->
+          <button type="button" onclick="toggleTheme()" class="p-2.5 rounded-xl bg-deeplake-100 hover:bg-deeplake-200 dark:bg-deeplake-800 dark:hover:bg-deeplake-700 text-deeplake-700 dark:text-deeplake-100 transition-colors" title="Ganti Tema Tampilan">
+            <svg class="w-5 h-5 hidden dark:block text-cadet-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="5" />
+              <path d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+            </svg>
+            <svg class="w-5 h-5 block dark:hidden text-deeplake-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+            </svg>
+          </button>
+
+          <!-- CTA Pesan -->
+          <a href="#booking" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-500 hover:bg-brand-600 text-white text-sm font-semibold shadow-md shadow-brand-500/25 transition-all active:scale-95">
+            <span>Pesan Lapangan</span>
+          </a>
+
+          <!-- Mobile Hamburger -->
+          <button type="button" onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-xl bg-deeplake-100 dark:bg-deeplake-800 text-deeplake-700 dark:text-deeplake-100" aria-label="Menu">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Menu -->
+      <div id="mobile-menu" class="hidden lg:hidden pb-4 pt-2 border-t border-deeplake-200 dark:border-deeplake-800">
+        <div class="flex flex-col gap-2 text-sm font-medium">
+          <button type="button" onclick="toggleMobileMenu(); openRoleModal();" class="px-3 py-2.5 rounded-xl bg-deeplake-100 dark:bg-deeplake-800 text-left font-bold text-brand-600 dark:text-brand-300 flex items-center justify-between">
+            <span>Login Pengelola (Admin / Pemilik)</span>
+            <span id="mobile-role-label" class="text-xs px-2 py-0.5 rounded-md bg-cadet-500/15 text-cadet-700 dark:text-cadet-300">Pelanggan</span>
+          </button>
+          <a id="mobile-owner-panel-link" href="#owner-panel-section" onclick="toggleMobileMenu()" class="hidden px-3 py-2.5 rounded-xl bg-brand-500/15 text-brand-700 dark:text-brand-300 font-bold">Panel Kelola Pesanan</a>
+          <a id="mobile-admin-panel-link" href="#admin-panel-section" onclick="toggleMobileMenu()" class="hidden px-3 py-2.5 rounded-xl bg-wisteria-600/15 text-wisteria-700 dark:text-wisteria-300 font-bold">Panel Admin Web (2,5%)</a>
+          <a href="#beranda" onclick="toggleMobileMenu()" class="px-3 py-2.5 rounded-xl hover:bg-deeplake-100 dark:hover:bg-deeplake-800">Beranda</a>
+          <a href="#lapangan" onclick="toggleMobileMenu()" class="px-3 py-2.5 rounded-xl hover:bg-deeplake-100 dark:hover:bg-deeplake-800">Daftar Lapangan (11)</a>
+          <a href="#booking" onclick="toggleMobileMenu()" class="px-3 py-2.5 rounded-xl hover:bg-deeplake-100 dark:hover:bg-deeplake-800">Hitung Tarif & Booking</a>
+          <a href="#kontak" onclick="toggleMobileMenu()" class="px-3 py-2.5 rounded-xl hover:bg-deeplake-100 dark:hover:bg-deeplake-800">Kontak & Lokasi</a>
+          <a href="#booking" onclick="toggleMobileMenu()" class="mt-1 px-4 py-3 rounded-xl bg-brand-500 text-white text-center font-semibold">Pesan Lapangan Sekarang</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section id="beranda" class="relative overflow-hidden pt-10 pb-16 sm:pt-16 sm:pb-24 bg-white dark:bg-deeplake-950">
+    <div class="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-cadet-500/15 via-brand-500/10 to-transparent"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Left Hero Copy -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cadet-500/10 border border-cadet-500/25 text-cadet-700 dark:text-cadet-300 text-xs sm:text-sm font-semibold">
+            <span class="w-2 h-2 rounded-full bg-brand-500 animate-pulse"></span>
+            <span>Direktori & Booking Lapangan Olahraga Gunungpati, Semarang</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-deeplake-900 dark:text-white leading-[1.12]">
+            Sewa Lapangan Olahraga di <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-500 via-cadet-500 to-deeplake-600 dark:to-cadet-300">Gunungpati</span> Mudah & Transparan.
+          </h1>
+
+          <p class="text-base sm:text-lg text-deeplake-600 dark:text-deeplake-200 max-w-2xl leading-relaxed">
+            Temukan 11 pilihan lapangan <strong>Futsal, Mini Soccer, Lapangan Bola,</strong> dan <strong>Badminton</strong> di Kecamatan Gunungpati lengkap dengan lokasi, rincian tarif resmi, serta pembayaran instan via QRIS.
+          </p>
+
+          <!-- Quick Filter & Date Box -->
+          <div class="p-4 sm:p-5 rounded-3xl bg-white dark:bg-deeplake-900 border-2 border-deeplake-200/90 dark:border-deeplake-700 shadow-xl shadow-deeplake-600/10 dark:shadow-none">
+            <div class="grid sm:grid-cols-3 gap-3">
+              <div>
+                <label for="hero-sport-select" class="block text-xs font-semibold text-deeplake-600 dark:text-deeplake-300 mb-1">Jenis Lapangan</label>
+                <select id="hero-sport-select" class="w-full px-3.5 py-2.5 rounded-xl bg-deeplake-50 dark:bg-deeplake-800 border border-deeplake-200 dark:border-deeplake-700 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-cadet-500">
+                  <option value="all">Semua Jenis (11 Lapangan)</option>
+                  <option value="Futsal">Futsal (3 Lapangan)</option>
+                  <option value="Mini Soccer">Mini Soccer (1 Lapangan)</option>
+                  <option value="Lapangan bola">Lapangan Bola (1 Lapangan)</option>
+                  <option value="Badminton">Badminton (6 Lapangan)</option>
+                </select>
+              </div>
+              <div>
+                <label for="hero-date-input" class="block text-xs font-semibold text-deeplake-600 dark:text-deeplake-300 mb-1">Tanggal Main</label>
+                <input type="date" id="hero-date-input" class="w-full px-3.5 py-2.5 rounded-xl bg-deeplake-50 dark:bg-deeplake-800 border border-deeplake-200 dark:border-deeplake-700 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-cadet-500" />
+              </div>
+              <div class="flex items-end">
+                <button type="button" onclick="applyHeroSearch()" class="w-full py-2.5 px-4 rounded-xl bg-brand-500 hover:bg-brand-600 text-white text-sm font-bold shadow-lg shadow-brand-500/25 transition-all active:scale-95">
+                  Lihat Lapangan
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Ringkasan Kategori Resmi (Menggunakan 4 Palet Warna Lapangan) -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
+            <div class="p-3 rounded-2xl bg-brand-50/80 dark:bg-deeplake-900 border border-brand-200 dark:border-brand-700">
+              <span class="text-xl font-black text-brand-500 dark:text-brand-300">3</span>
+              <p class="text-xs font-semibold text-deeplake-700 dark:text-deeplake-300">Lapangan Futsal</p>
+            </div>
+            <div class="p-3 rounded-2xl bg-cadet-50/80 dark:bg-deeplake-900 border border-cadet-200 dark:border-cadet-700">
+              <span class="text-xl font-black text-cadet-500 dark:text-cadet-300">1</span>
+              <p class="text-xs font-semibold text-deeplake-700 dark:text-deeplake-300">Mini Soccer</p>
+            </div>
+            <div class="p-3 rounded-2xl bg-wisteria-50/80 dark:bg-deeplake-900 border border-wisteria-200 dark:border-wisteria-700">
+              <span class="text-xl font-black text-wisteria-600 dark:text-wisteria-300">1</span>
+              <p class="text-xs font-semibold text-deeplake-700 dark:text-deeplake-300">Lapangan Bola</p>
+            </div>
+            <div class="p-3 rounded-2xl bg-deeplake-100/80 dark:bg-deeplake-900 border border-deeplake-300 dark:border-deeplake-600">
+              <span class="text-xl font-black text-deeplake-600 dark:text-deeplake-200">6</span>
+              <p class="text-xs font-semibold text-deeplake-700 dark:text-deeplake-300">GOR Badminton</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Hero Visual Card -->
+        <div class="lg:col-span-5">
+          <div class="relative rounded-3xl overflow-hidden bg-deeplake-900 border-2 border-cadet-500/40 shadow-2xl">
+            <img
+              id="hero-featured-img"
+              src="https://images.unsplash.com/photo-1575361204480-aadea25e6e68?auto=format&fit=crop&w=900&q=80"
+              onerror="this.onerror=null;this.src='https://placehold.co/900x650/34704D/ffffff?text=PlayCourt+Gunungpati';"
+              alt="Lapangan Olahraga Gunungpati Semarang"
+              class="w-full h-72 sm:h-96 object-cover opacity-85"
+            />
+            <button id="hero-photo-btn" type="button" onclick="openPhotoModal('hero')" class="hidden absolute top-4 right-4 z-10 items-center gap-1.5 px-3 py-1.5 rounded-full bg-deeplake-900/85 hover:bg-brand-500 text-white text-xs font-bold border border-white/25 backdrop-blur-md shadow-lg transition-colors">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                <circle cx="12" cy="13" r="3" />
+              </svg>
+              <span>Ganti Foto</span>
+            </button>
+            <div class="absolute inset-0 bg-gradient-to-t from-deeplake-950 via-deeplake-900/50 to-transparent pointer-events-none"></div>
+            <div class="absolute bottom-0 inset-x-0 p-6 sm:p-8 text-white space-y-2 pointer-events-none">
+              <span class="inline-block px-3 py-1 rounded-full bg-cadet-500 text-white text-xs font-bold uppercase tracking-wider border border-white/30">Kecamatan Gunungpati</span>
+              <h2 class="text-xl sm:text-2xl font-extrabold">Sekaran • Ngijo • Cepoko • Pongangan • Sukorejo • Plalangan</h2>
+              <p class="text-xs sm:text-sm text-deeplake-100">Pilih arena sesuai lokasi terdekat Anda, cek jadwal, dan selesaikan pembayaran QRIS secara langsung.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PANEL KELOLA & EDIT PESANAN (KHUSUS PEMILIK LAPANGAN) ==================== -->
+  <section id="owner-panel-section" class="hidden py-10 sm:py-14 bg-brand-50/70 dark:bg-deeplake-900/80 border-y border-brand-200 dark:border-brand-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <span id="owner-panel-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-500 text-white text-xs font-bold uppercase tracking-wider mb-2">
+            Mode Pemilik Lapangan Aktif
+          </span>
+          <h2 id="owner-panel-title" class="text-2xl sm:text-3xl font-extrabold text-deeplake-900 dark:text-white">Panel Kelola & Edit Pesanan Lapangan</h2>
+          <p class="text-sm text-deeplake-600 dark:text-deeplake-200 mt-1">
+            Anda hanya dapat mengakses dan mengelola data milik lapangan Anda sendiri. Setiap jam yang dipesan otomatis berwarna <strong>hijau</strong> pada jadwal pemesanan.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button type="button" onclick="openOwnerCourtPhotoModal()" class="px-4 py-2.5 rounded-xl bg-wisteria-600 hover:bg-wisteria-700 text-white text-xs sm:text-sm font-bold shadow-md shadow-wisteria-600/25 transition-colors flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+              <circle cx="12" cy="13" r="3" />
+            </svg>
+            <span>Ganti Foto Lapangan</span>
+          </button>
+          <button type="button" onclick="openOwnerQrisModal()" class="px-4 py-2.5 rounded-xl bg-cadet-500 hover:bg-cadet-600 text-white text-xs sm:text-sm font-bold shadow-md shadow-cadet-500/25 transition-colors flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 4h6v6H3V4zm12 0h6v6h-6V4zM3 14h6v6H3v-6zm12 2h2v2h-2v-2zm4 0h2v4h-4v-2h2v-2zm-4 4h2v2h-2v-2z" />
+            </svg>
+            <span>Atur Barcode QRIS</span>
+          </button>
+          <button type="button" onclick="openManualOrderModal()" class="px-4 py-2.5 rounded-xl bg-brand-500 hover:bg-brand-600 text-white text-xs sm:text-sm font-bold shadow-md shadow-brand-500/25 transition-colors">
+            + Tambah Pesanan / Tandai Jam
+          </button>
+          <button type="button" onclick="openOwnerPasswordModal()" class="px-4 py-2.5 rounded-xl bg-deeplake-600 hover:bg-deeplake-700 text-white text-xs sm:text-sm font-bold border border-deeplake-500 transition-colors flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <rect x="5" y="11" width="14" height="10" rx="2" />
+              <path d="M8 11V7a4 4 0 018 0v4" />
+            </svg>
+            <span>Ubah Password</span>
+          </button>
+          <button type="button" onclick="logoutSpecialRole()" class="px-4 py-2.5 rounded-xl bg-white dark:bg-deeplake-800 border border-deeplake-200 dark:border-deeplake-700 text-xs sm:text-sm font-bold text-deeplake-700 dark:text-deeplake-100 hover:bg-deeplake-100">
+            Keluar Mode Pemilik
+          </button>
+        </div>
+      </div>
+
+      <!-- Status Barcode QRIS Lapangan Milik Pemilik -->
+      <div id="owner-qris-status-box" class="p-4 sm:p-5 rounded-3xl bg-white dark:bg-deeplake-900 border border-deeplake-200 dark:border-deeplake-700 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <!-- Diisi oleh JS -->
+      </div>
+
+      <!-- Ringkasan Pemasukan Sewa Lapangan (Khusus Pemilik Lapangan Ini) -->
+      <div class="grid sm:grid-cols-3 gap-4">
+        <div class="p-5 rounded-3xl bg-white dark:bg-deeplake-900 border-2 border-brand-200 dark:border-brand-700 shadow-sm">
+          <span class="text-xs font-bold uppercase tracking-wider text-brand-500 dark:text-brand-300 block">Total Pemasukan Sewa (Lunas)</span>
+          <span id="owner-total-paid-income" class="text-2xl sm:text-3xl font-black text-deeplake-900 dark:text-white mt-1 block">Rp0</span>
+          <span id="owner-paid-orders-count" class="text-[11px] text-deeplake-500 dark:text-deeplake-300 mt-1 block">0 transaksi lunas (100% hak sewa lapangan)</span>
+        </div>
+
+        <div class="p-5 rounded-3xl bg-white dark:bg-deeplake-900 border border-wisteria-200 dark:border-wisteria-800 shadow-sm">
+          <span class="text-xs font-bold uppercase tracking-wider text-wisteria-600 dark:text-wisteria-300 block">Menunggu Pembayaran QRIS</span>
+          <span id="owner-total-pending-income" class="text-2xl sm:text-3xl font-black text-wisteria-600 dark:text-wisteria-300 mt-1 block">Rp0</span>
+          <span class="text-[11px] text-deeplake-500 dark:text-deeplake-300 mt-1 block">Potensi pemasukan dari pesanan belum lunas</span>
+        </div>
+
+        <div class="p-5 rounded-3xl bg-white dark:bg-deeplake-900 border border-cadet-200 dark:border-cadet-800 shadow-sm">
+          <span class="text-xs font-bold uppercase tracking-wider text-cadet-500 dark:text-cadet-300 block">Pemasukan Tanggal Dipantau</span>
+          <span id="owner-filtered-date-income" class="text-2xl sm:text-3xl font-black text-cadet-500 dark:text-cadet-300 mt-1 block">Rp0</span>
+          <span id="owner-filtered-date-label" class="text-[11px] text-deeplake-500 dark:text-deeplake-300 mt-1 block">Khusus tanggal terpilih (Lunas)</span>
+        </div>
+      </div>
+
+      <!-- Informasi Lapangan Terkunci & Monitor Jadwal Tanggal -->
+      <div class="p-4 sm:p-5 rounded-3xl bg-white dark:bg-deeplake-900 border border-deeplake-200 dark:border-deeplake-700 shadow-sm space-y-4">
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <span class="block text-xs font-bold uppercase tracking-wider text-deeplake-500 dark:text-deeplake-300 mb-1.5">Lapangan Anda (Akses Terisolasi)</span>
+            <div id="owner-locked-court-display" class="w-full px-3.5 py-2.5 rounded-xl bg-brand-50 dark:bg-brand-950/50 border border-brand-200 dark:border-brand-700 text-sm font-extrabold text-brand-700 dark:text-brand-200">
+              -
+            </div>
+          </div>
+          <div>
+            <label for="owner-date-filter" class="block text-xs font-bold uppercase tracking-wider text-deeplake-500 dark:text-deeplake-300 mb-1.5">Monitor Jadwal Tanggal</label>
+            <input type="date" id="owner-date-filter" onchange="renderOwnerPanel()" class="w-full px-3.5 py-2.5 rounded-xl bg-deeplake-50 dark:bg-deeplake-800 border border-deeplake-300 dark:border-deeplake-600 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-cadet-500" />
+          </div>
+        </div>
+
+        <!-- Monitor Visual Slot Jam (Hijau = Sudah Dipesan, klik untuk edit) -->
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span id="owner-schedule-title" class="text-xs font-bold text-deeplake-700 dark:text-deeplake-200">Status Slot Jam</span>
+            <span class="text-[11px] font-semibold text-brand-500 dark:text-brand-300">Hijau = Sudah Dipesan (Klik untuk Edit)</span>
+          </div>
+          <div id="owner-slots-monitor" class="grid grid-cols-3 sm:grid-cols-6 lg:grid-cols-9 gap-2">
+            <!-- Diisi oleh JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Daftar Pesanan Masuk Khusus Lapangan Ini -->
+      <div class="rounded-3xl bg-white dark:bg-deeplake-900 border border-deeplake-200 dark:border-deeplake-700 shadow-sm overflow-hidden">
+        <div class="px-5 py-4 border-b border-deeplake-200 dark:border-deeplake-700 flex items-center justify-between">
+          <h3 id="owner-orders-heading" class="font-extrabold text-sm sm:text-base text-deeplake-900 dark:text-white">Daftar Pesanan Masuk</h3>
+          <span id="owner-orders-count" class="text-xs font-bold px-2.5 py-1 rounded-full bg-brand-500/15 text-brand-700 dark:text-brand-300">0 Pesanan</span>
+        </div>
+        <div id="owner-orders-list" class="divide-y divide-deeplake-200 dark:divide-deeplake-800">
+          <!-- Diisi oleh JS -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PANEL USER ADMIN WEB (PENDAPATAN ADMIN 2,5%) ==================== -->
+  <section id="admin-panel-section" class="hidden py-10 sm:py-14 bg-wisteria-50/70 dark:bg-deeplake-900/90 border-y border-wisteria-200 dark:border-wisteria-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-wisteria-600 text-white text-xs font-bold uppercase tracking-wider mb-2">
+            Mode User Admin Web Aktif
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-deeplake-900 dark:text-white">Dashboard User Admin Web</h2>
+          <p class="text-sm text-deeplake-600 dark:text-deeplake-200 mt-1">
+            Seluruh potongan <strong>biaya admin 2,5%</strong> dari transaksi pelanggan masuk otomatis ke akun <strong>User Admin Web</strong> ini. Anda juga dapat mengubah foto banner utama maupun foto pada setiap lapangan.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button type="button" onclick="openPhotoModal('hero')" class="px-4 py-2.5 rounded-xl bg-wisteria-600 hover:bg-wisteria-700 text-white text-xs sm:text-sm font-bold shadow-md shadow-wisteria-600/25 transition-colors flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+              <circle cx="12" cy="13" r="3" />
+            </svg>
+            <span>Ganti Foto Banner Utama</span>
+          </button>
+          <button type="button" onclick="logoutSpecialRole()" class="px-4 py-2.5 rounded-xl bg-white dark:bg-deeplake-800 border border-deeplake-200 dark:border-deeplake-700 text-xs sm:text-sm font-bold text-deeplake-700 dark:text-deeplake-100 hover:bg-deeplake-100">
+            Keluar Mode Admin
+          </button>
+        </div>
+      </div>
+
+      <!-- Ringkasan Saldo Biaya Admin Web (2,5%) -->
+      <div class="grid sm:grid-cols-3 gap-4">
+        <div class="p-5 rounded-3xl bg-white dark:bg-deeplake-900 border-2 border-wisteria-200 dark:border-wisteria-700 shadow-sm">
+          <span class="text-xs font-bold uppercase tracking-wider text-wisteria-600 dark:text-wisteria-300 block">Saldo Admin Web (2,5%) — Lunas</span>
+          <span id="admin-total-paid-fee" class="text-2xl sm:text-3xl font-black text-deeplake-900 dark:text-white mt-1 block">Rp0</span>
+          <span class="text-[11px] text-deeplake-500 dark:text-deeplake-300 mt-1 block">Pemasukan bersih biaya admin 2,5% terkonfirmasi</span>
+        </div>
+
+        <div class="p-5 rounded-3xl bg-white dark:bg-deeplake-900 border border-cadet-200 dark:border-cadet-800 shadow-sm">
+          <span class="text-xs font-bold uppercase tracking-wider text-cadet-500 dark:text-cadet-300 block">Admin Web (2,5%) — Menunggu Bayar</span>
+          <span id="admin-total-pending-fee" class="text-2xl sm:text-3xl font-black text-cadet-500 dark:text-cadet-300 mt-1 block">Rp0</span>
+          <span class="text-[11px] text-deeplake-500 dark:text-deeplake-300 mt-1 block">Dari pesanan yang menunggu konfirmasi QRIS</span>
+        </div>
+
+        <div class="p-5 rounded-3xl bg-white dark:bg-deeplake-900 border border-brand-200 dark:border-brand-800 shadow-sm">
+          <span class="text-xs font-bold uppercase tracking-wider text-brand-500 dark:text-brand-300 block">Dana Sewa Masuk ke Pemilik Lapangan</span>
+          <span id="admin-owner-subtotal-total" class="text-2xl sm:text-3xl font-black text-brand-500 dark:text-brand-300 mt-1 block">Rp0</span>
+          <span class="text-[11px] text-deeplake-500 dark:text-deeplake-300 mt-1 block">Dibayarkan langsung ke QRIS masing-masing lapangan</span>
+        </div>
+      </div>
+
+      <!-- Riwayat Pemasukan Biaya Admin 2,5% -->
+      <div class="rounded-3xl bg-white dark:bg-deeplake-900 border border-deeplake-200 dark:border-deeplake-700 shadow-sm overflow-hidden">
+        <div class="px-5 py-4 border-b border-deeplake-200 dark:border-deeplake-700 flex items-center justify-between">
+          <h3 class="font-extrabold text-sm sm:text-base text-deeplake-900 dark:text-white">Rincian Pemasukan Biaya Admin 2,5% (User Admin Web)</h3>
+          <span id="admin-tx-count" class="text-xs font-bold px-2.5 py-1 rounded-full bg-wisteria-600/15 text-wisteria-700 dark:text-wisteria-300">0 Transaksi</span>
+        </div>
+        <div id="admin-income-list" class="divide-y divide-deeplake-200 dark:divide-deeplake-800">
+          <!-- Diisi oleh JS -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== KATALOG 11 LAPANGAN GUNUNGPATI ==================== -->
+  <section id="lapangan" class="py-14 sm:py-20 bg-deeplake-50 dark:bg-deeplake-900/50 border-y border-deeplake-200/80 dark:border-deeplake-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-cadet-500 dark:text-cadet-300">Daftar Arena Resmi</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-deeplake-900 dark:text-white mt-1">11 Lapangan Olahraga di Gunungpati</h2>
+          <p class="text-sm sm:text-base text-deeplake-600 dark:text-deeplake-300 mt-1">Data lengkap lapangan Futsal, Mini Soccer, Lapangan Bola, dan Badminton beserta tarif dan nomor kontak pengelola.</p>
+        </div>
+
+        <!-- Pencarian Nama/Lokasi -->
+        <div class="w-full md:w-72">
+          <input
+            type="text"
+            id="court-search-input"
+            oninput="renderCourts()"
+            placeholder="Cari nama lapangan / kelurahan..."
+            class="w-full px-4 py-2.5 rounded-xl bg-white dark:bg-deeplake-900 border border-deeplake-300 dark:border-deeplake-700 text-sm focus:outline-none focus:ring-2 focus:ring-cadet-500"
+          />
+        </div>
+      </div>
+
+      <!-- Tombol Filter Kategori -->
+      <div class="flex flex-wrap gap-2 mb-8">
+        <button type="button" data-filter="all" onclick="filterCourts('all')" class="filter-btn active px-4 py-2 rounded-xl text-sm font-semibold bg-brand-500 text-white shadow-sm transition-all">
+          Semua (11)
+        </button>
+        <button type="button" data-filter="Futsal" onclick="filterCourts('Futsal')" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white dark:bg-deeplake-800 text-deeplake-700 dark:text-deeplake-200 border border-deeplake-200 dark:border-deeplake-700 hover:border-cadet-500 transition-all">
+          Futsal (3)
+        </button>
+        <button type="button" data-filter="Mini Soccer" onclick="filterCourts('Mini Soccer')" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white dark:bg-deeplake-800 text-deeplake-700 dark:text-deeplake-200 border border-deeplake-200 dark:border-deeplake-700 hover:border-cadet-500 transition-all">
+          Mini Soccer (1)
+        </button>
+        <button type="button" data-filter="Lapangan bola" onclick="filterCourts('Lapangan bola')" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white dark:bg-deeplake-800 text-deeplake-700 dark:text-deeplake-200 border border-deeplake-200 dark:border-deeplake-700 hover:border-cadet-500 transition-all">
+          Lapangan Bola (1)
+        </button>
+        <button type="button" data-filter="Badminton" onclick="filterCourts('Badminton')" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white dark:bg-deeplake-800 text-deeplake-700 dark:text-deeplake-200 border border-deeplake-200 dark:border-deeplake-700 hover:border-cadet-500 transition-all">
+          Badminton (6)
+        </button>
+      </div>
+
+      <!-- Grid Kartu Lapangan -->
+      <div id="courts-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Diisi oleh JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== KALKULATOR TARIF & BOOKING QRIS ==================== -->
+  <section id="booking" class="py-14 sm:py-20 bg-white dark:bg-deeplake-950">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-xs font-bold uppercase tracking-widest text-cadet-500 dark:text-cadet-300">Jadwal & Pembayaran QRIS</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-deeplake-900 dark:text-white mt-1">Pilih Jadwal & Bayar Langsung via QRIS</h2>
+        <p class="text-sm sm:text-base text-deeplake-600 dark:text-deeplake-300 mt-2">
+          Slot jam berwarna <strong>hijau</strong> menandakan sudah dipesan. Tarif dihitung otomatis sesuai ketentuan masing-masing lapangan ditambah biaya admin 2,5%.
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8 items-start">
+        <!-- Panel Kiri: Pilih Lapangan, Tanggal, dan Slot Jam/Sesi -->
+        <div class="lg:col-span-7 bg-white dark:bg-deeplake-900 rounded-3xl p-5 sm:p-8 border border-deeplake-200 dark:border-deeplake-700 shadow-xl shadow-deeplake-600/10 space-y-6">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="booking-court-select" class="block text-xs font-bold uppercase tracking-wider text-deeplake-500 dark:text-deeplake-300 mb-2">1. Pilih Lapangan</label>
+              <select id="booking-court-select" onchange="handleBookingConfigChange()" class="w-full px-4 py-3 rounded-xl bg-deeplake-50 dark:bg-deeplake-800 border border-deeplake-300 dark:border-deeplake-600 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-cadet-500">
+                <!-- Diisi oleh JS -->
+              </select>
+            </div>
+            <div>
+              <label for="booking-date-input" class="block text-xs font-bold uppercase tracking-wider text-deeplake-500 dark:text-deeplake-300 mb-2">2. Tanggal Bermain</label>
+              <input type="date" id="booking-date-input" onchange="handleBookingConfigChange()" class="w-full px-4 py-3 rounded-xl bg-deeplake-50 dark:bg-deeplake-800 border border-deeplake-300 dark:border-deeplake-600 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-cadet-500" />
+            </div>
+          </div>
+
+          <!-- Banner Info Tarif & Lokasi Lapangan Terpilih -->
+          <div class="p-4 sm:p-5 rounded-2xl bg-brand-50/90 dark:bg-deeplake-800 border-2 border-brand-500/30 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span id="banner-court-type" class="px-2.5 py-0.5 rounded-md bg-cadet-500 text-white text-xs font-bold">Futsal</span>
+                <span id="banner-day-type" class="px-2.5 py-0.5 rounded-md bg-deeplake-600 text-white text-xs font-semibold">Weekday</span>
+              </div>
+              <span class="text-xs font-bold text-deeplake-700 dark:text-deeplake-200">HP: <span id="banner-court-phone" class="font-mono text-brand-600 dark:text-brand-300">-</span></span>
+            </div>
+            <h3 id="banner-court-name" class="text-lg font-extrabold text-deeplake-900 dark:text-white">Buana Futsal</h3>
+            <p id="banner-court-location" class="text-xs text-deeplake-600 dark:text-deeplake-200">Lokasi: -</p>
+            <div class="pt-1 border-t border-brand-200/70 dark:border-deeplake-700 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span class="font-semibold text-deeplake-600 dark:text-deeplake-300">Ketentuan Harga:</span>
+              <span id="banner-court-price" class="font-extrabold text-brand-600 dark:text-brand-300">-</span>
+            </div>
+          </div>
+
+          <!-- Grid Slot Jam / Sesi -->
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <label id="slot-section-label" class="text-xs font-bold uppercase tracking-wider text-deeplake-500 dark:text-deeplake-300">3. Pilih Jam Main (Klik untuk Memilih)</label>
+              <div class="flex items-center gap-3 text-[11px] font-semibold">
+                <span class="inline-flex items-center gap-1 text-brand-500 dark:text-brand-300"><span class="w-2.5 h-2.5 rounded-sm bg-brand-500 inline-block"></span> Sudah Dipesan</span>
+                <span class="inline-flex items-center gap-1 text-cadet-500 dark:text-cadet-300"><span class="w-2.5 h-2.5 rounded-sm bg-cadet-500 inline-block"></span> Dipilih</span>
+              </div>
+            </div>
+            <div id="time-slots-grid" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2.5">
+              <!-- Diisi oleh JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel Kanan: Form Pemesan & Rincian Biaya QRIS -->
+        <div class="lg:col-span-5 bg-white dark:bg-deeplake-900 rounded-3xl p-5 sm:p-8 border border-deeplake-200 dark:border-deeplake-700 shadow-xl shadow-deeplake-600/10">
+          <h3 class="text-lg font-extrabold text-deeplake-900 dark:text-white mb-4">Data Pemesan & Pembayaran</h3>
+          <form id="booking-form" onsubmit="submitBooking(event)" class="space-y-4">
+            <div>
+              <label for="customer-name" class="block text-xs font-semibold text-deeplake-600 dark:text-deeplake-300 mb-1">Nama Pemesan / Nama Tim *</label>
+              <input type="text" id="customer-name" required placeholder="Contoh: Andi / Tim Futsal Sekaran" class="w-full px-4 py-2.5 rounded-xl bg-deeplake-50 dark:bg-deeplake-800 border border-deeplake-300 dark:border-deeplake-600 text-sm focus:outline-none focus:ring-2 focus:ring-cadet-500" />
+            </div>
+
+            <div>
+              <label for="customer-phone" class="block text-xs font-semibold text-deeplake-600 dark:text-deeplake-300 mb-1">Nomor HP / WhatsApp Pemesan *</label>
+              <input type="tel" id="customer-phone" required placeholder="08xxxxxxxxxx" class="w-full px-4 py-2.5 rounded-xl bg-deeplake-50 dark:bg-deeplake-800 border border-deeplake-300 dark:border-deeplake-600 text-sm focus:outline-none focus:ring-2 focus:ring-cadet-500" />
+            </div>
+
+            <!-- Rincian Tarif + Biaya Admin 2,5% -->
+            <div class="p-4 rounded-2xl bg-deeplake-50 dark:bg-deeplake-800 border border-deeplake-200 dark:border-deeplake-700 space-y-2 text-sm">
+              <div class="flex justify-between gap-3">
+                <span class="text-deeplake-500 dark:text-deeplake-300 shrink-0">Waktu Terpilih</span>
+                <span id="summary-slots" class="font-semibold text-right text-deeplake-900 dark:text-white">Belum dipilih</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-deeplake-500 dark:text-deeplake-300">Jumlah Jam / Sesi</span>
+                <span id="summary-duration" class="font-semibold">0 Jam</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-deeplake-500 dark:text-deeplake-300">Subtotal Sewa (Pemilik Lapangan)</span>
+                <span id="summary-subtotal" class="font-semibold">Rp0</span>
+              </div>
+              <div class="flex justify-between text-wisteria-600 dark:text-wisteria-300">
+                <span>Biaya Admin Web (2,5%)</span>
+                <span id="summary-admin-fee" class="font-semibold">Rp0</span>
+              </div>
+              <div class="pt-2 border-t border-deeplake-200 dark:border-deeplake-700 flex justify-between items-center">
+                <span class="font-bold text-deeplake-900 dark:text-white">Total Bayar QRIS</span>
+                <span id="summary-total" class="text-xl font-black text-brand-500 dark:text-brand-300">Rp0</span>
+              </div>
+            </div>
+
+            <button type="submit" class="w-full py-3.5 px-5 rounded-xl bg-brand-500 hover:bg-brand-600 text-white font-bold text-sm shadow-lg shadow-brand-500/25 transition-all active:scale-95 flex items-center justify-center gap-2">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 4h6v6H3V4zm12 0h6v6h-6V4zM3 14h6v6H3v-6zm12 2h2v2h-2v-2zm4 0h2v4h-4v-2h2v-2zm-4 4h2v2h-2v-2z" />
+              </svg>
+              <span>Lanjut Pembayaran QRIS</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== DIREKTORI KONTAK & LOKASI LENGKAP ==================== -->
+  <section id="kontak" class="py-14 sm:py-20 bg-deeplake-50 dark:bg-deeplake-900/50 border-t border-deeplake-200/80 dark:border-deeplake-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-8">
+        <span class="text-xs font-bold uppercase tracking-widest text-cadet-500 dark:text-cadet-300">Direktori Cepat</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-deeplake-900 dark:text-white mt-1">Ringkasan Alamat, Harga & Nomor HP Pengelola</h2>
+      </div>
+
+      <div class="overflow-x-auto rounded-3xl bg-white dark:bg-deeplake-900 border border-deeplake-200 dark:border-deeplake-700 shadow-lg">
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="border-b border-deeplake-200 dark:border-deeplake-700 bg-deeplake-600 text-white text-xs uppercase tracking-wider">
+              <th class="py-3.5 px-5 font-bold">Nama Lapangan</th>
+              <th class="py-3.5 px-5 font-bold">Jenis</th>
+              <th class="py-3.5 px-5 font-bold">Lokasi / Alamat</th>
+              <th class="py-3.5 px-5 font-bold">Tarif Sewa</th>
+              <th class="py-3.5 px-5 font-bold">Nomor HP</th>
+              <th class="py-3.5 px-5 font-bold text-right">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="directory-table-body" class="divide-y divide-deeplake-200 dark:divide-deeplake-800">
+            <!-- Diisi oleh JS -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-deeplake-600 dark:bg-deeplake-950 text-white/90 py-10 border-t-4 border-wisteria-600">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+      <div class="flex items-center gap-2.5">
+        <span class="text-base font-extrabold text-white">Play<span class="text-cadet-200">Court</span> Gunungpati</span>
+        <span>• Kecamatan Gunungpati, Kota Semarang, Jawa Tengah</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <span>Data harga & kontak sesuai informasi lapangan terdaftar.</span>
+        <button type="button" onclick="openRoleModal()" class="text-white/60 hover:text-white transition-colors p-1" title="Login Pengelola (Admin / Pemilik Lapangan)">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect x="5" y="11" width="14" height="10" rx="2" />
+            <path d="M8 11V7a4 4 0 018 0v4" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== INDIKATOR ROLE AKTIF (PEMILIK LAPANGAN / ADMIN) ==================== -->
+  <div id="role-floating-bar" class="hidden fixed bottom-5 left-5 z-40 flex flex-wrap items-center gap-2 px-3.5 py-2 rounded-2xl bg-deeplake-900/95 text-white border border-cadet-400/50 shadow-2xl backdrop-blur-md text-xs">
+    <span class="w-2 h-2 rounded-full bg-brand-400 animate-pulse"></span>
+    <span id="role-floating-text" class="font-bold text-cadet-200">Akun: Admin</span>
+    <a id="floating-owner-panel-btn" href="#owner-panel-section" class="hidden px-2.5 py-1 rounded-lg bg-brand-500 hover:bg-brand-600 text-white font-bold transition-colors">
+      Buka Panel Kelola
+    </a>
+    <a id="floating-admin-panel-btn" href="#admin-panel-section" class="hidden px-2.5 py-1 rounded-lg bg-wisteria-600 hover:bg-wisteria-700 text-white font-bold transition-colors">
+      Panel Admin Web (2,5%)
+    </a>
+    <button type="button" onclick="logoutSpecialRole()" class="px-2.5 py-1 rounded-lg bg-wisteria-700 hover:bg-wisteria-600 text-white font-bold transition-colors">
+      Keluar
+    </button>
+  </div>
+
+  <!-- ==================== MODAL PEMBAYARAN QRIS ==================== -->
+  <div id="ticket-modal" class="hidden fixed inset-0 z-50 bg-deeplake-950/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white dark:bg-deeplake-900 rounded-3xl max-w-md w-full border border-deeplake-200 dark:border-deeplake-700 shadow-2xl overflow-hidden animate-fade-up my-auto">
+      <div class="bg-gradient-to-r from-brand-500 via-cadet-600 to-deeplake-600 p-5 text-white text-center relative">
+        <button type="button" onclick="closeTicketModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white font-bold">✕</button>
+        <span class="inline-block px-3 py-0.5 rounded-full bg-white/20 text-[11px] font-bold uppercase tracking-wider mb-1">Pembayaran Instan QRIS</span>
+        <h3 class="text-xl font-extrabold">Scan Barcode QRIS Lapangan</h3>
+        <p class="text-xs text-white/85 mt-0.5">Mendukung seluruh E-Wallet & Mobile Banking Indonesia</p>
+      </div>
+
+      <div class="p-5 sm:p-6 space-y-4">
+        <div class="p-3 rounded-2xl bg-deeplake-50 dark:bg-deeplake-800 flex items-center justify-between border border-deeplake-200 dark:border-deeplake-700">
+          <div>
+            <span class="text-[10px] uppercase tracking-wider text-deeplake-500 dark:text-deeplake-300 font-bold block">Kode Referensi</span>
+            <span id="modal-booking-code" class="text-base font-black text-brand-500 dark:text-brand-300 font-mono">PC-GP-0000</span>
+          </div>
+          <button type="button" onclick="copyBookingSummary()" class="px-3 py-1.5 rounded-xl bg-deeplake-600 hover:bg-deeplake-700 text-white text-xs font-semibold">
+            Salin Rincian
+          </button>
+        </div>
+
+        <!-- Kode QRIS Milik Pemilik Lapangan -->
+        <div class="p-4 rounded-2xl bg-white border-2 border-cadet-500/35 flex flex-col items-center justify-center text-center shadow-inner">
+          <div class="flex items-center justify-between w-full mb-2 px-1">
+            <span class="text-xs font-black tracking-tight text-deeplake-900">QRIS</span>
+            <span id="modal-qris-source-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-brand-100 text-brand-700">Barcode Pemilik Lapangan</span>
+          </div>
+          <div id="qris-svg-container" class="w-48 h-48 p-2 bg-white rounded-xl border border-deeplake-200 flex items-center justify-center overflow-hidden">
+            <!-- Barcode QRIS Pemilik Lapangan / QR SVG diisi oleh JS -->
+          </div>
+          <span id="modal-qris-merchant" class="mt-2 text-[11px] font-extrabold text-deeplake-800 uppercase">PLAYCOURT GUNUNGPATI SEMARANG</span>
+          <span id="modal-qris-amount" class="text-lg font-black text-brand-500 mt-0.5">Rp0</span>
+        </div>
+
+        <!-- Rincian Transaksi & Pembagian Dana -->
+        <div class="space-y-1.5 text-xs border-t border-deeplake-200 dark:border-deeplake-700 pt-3">
+          <div class="flex justify-between gap-2">
+            <span class="text-deeplake-500 dark:text-deeplake-300">Pemesan / Tim</span>
+            <span id="modal-customer" class="font-bold text-right">-</span>
+          </div>
+          <div class="flex justify-between gap-2">
+            <span class="text-deeplake-500 dark:text-deeplake-300">Lapangan</span>
+            <span id="modal-court" class="font-bold text-right">-</span>
+          </div>
+          <div class="flex justify-between gap-2">
+            <span class="text-deeplake-500 dark:text-deeplake-300">Tanggal & Waktu</span>
+            <span id="modal-date-slots" class="font-bold text-right text-brand-500 dark:text-brand-300">-</span>
+          </div>
+          <div class="flex justify-between gap-2">
+            <span class="text-deeplake-500 dark:text-deeplake-300">Subtotal Sewa (Pemilik Lapangan)</span>
+            <span id="modal-subtotal" class="font-semibold">Rp0</span>
+          </div>
+          <div class="flex justify-between gap-2 text-wisteria-600 dark:text-wisteria-300">
+            <span>Biaya Admin 2,5% (User Admin Web)</span>
+            <span id="modal-admin-fee" class="font-semibold">Rp0</span>
+          </div>
+          <div class="flex justify-between text-sm pt-2 border-t border-deeplake-200 dark:border-deeplake-700">
+            <span class="font-bold">Total Pembayaran</span>
+            <span id="modal-total" class="font-black text-brand-500 dark:text-brand-300">Rp0</span>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-2 pt-1">
+          <button type="button" onclick="confirmQrisPayment()" class="w-full py-3 px-4 rounded-xl bg-brand-500 hover:bg-brand-600 text-white font-bold text-sm text-center shadow-lg shadow-brand-500/25 transition-colors">
+            ✓ Saya Sudah Bayar QRIS
+          </button>
+          <button type="button" onclick="closeTicketModal()" class="w-full py-2.5 px-4 rounded-xl bg-deeplake-100 dark:bg-deeplake-800 text-deeplake-700 dark:text-deeplake-200 font-semibold text-xs">
+            Tutup (Bayar Nanti)
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL RIWAYAT BOOKING ==================== -->
+  <div id="history-modal" class="hidden fixed inset-0 z-50 bg-deeplake-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-deeplake-900 rounded-3xl max-w-lg w-full border border-deeplake-200 dark:border-deeplake-700 shadow-2xl overflow-hidden max-h-[85vh] flex flex-col">
+      <div class="p-5 sm:p-6 border-b border-deeplake-200 dark:border-deeplake-700 flex items-center justify-between">
+        <div>
+          <h3 class="text-lg font-extrabold text-deeplake-900 dark:text-white">Catatan Booking Anda</h3>
+          <p class="text-xs text-deeplake-500 dark:text-deeplake-300">Daftar pesanan & pembayaran QRIS yang tersimpan di perangkat ini</p>
+        </div>
+        <button type="button" onclick="closeHistoryModal()" class="w-8 h-8 rounded-full bg-deeplake-100 dark:bg-deeplake-800 hover:bg-deeplake-200 dark:hover:bg-deeplake-700 flex items-center justify-center font-bold">✕</button>
+      </div>
+      <div id="history-list" class="p-5 sm:p-6 overflow-y-auto space-y-3 flex-1">
+        <!-- Diisi oleh JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL STRUK BUKTI PEMBAYARAN ==================== -->
+  <div id="receipt-modal" class="hidden fixed inset-0 z-50 bg-deeplake-950/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white dark:bg-deeplake-900 rounded-3xl max-w-md w-full border border-deeplake-200 dark:border-deeplake-700 shadow-2xl overflow-hidden animate-fade-up my-auto">
+      <!-- Header Shamrock Shores + Blue Cadet Struk Lunas -->
+      <div class="bg-gradient-to-br from-brand-500 to-cadet-600 p-5 sm:p-6 text-white text-center relative">
+        <button type="button" onclick="closeReceiptModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white font-bold">✕</button>
+        <div class="w-12 h-12 rounded-full bg-white text-brand-500 flex items-center justify-center mx-auto mb-2.5 shadow-lg">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+        </div>
+        <span class="inline-block px-3 py-0.5 rounded-full bg-white/20 text-[11px] font-extrabold uppercase tracking-wider mb-1">Pembayaran Berhasil • Lunas</span>
+        <h3 class="text-xl font-black tracking-tight">Struk Bukti Pembayaran</h3>
+        <p class="text-xs text-white/90 mt-0.5">PlayCourt Gunungpati • Semarang</p>
+      </div>
+
+      <!-- Badan Struk Digital -->
+      <div class="p-5 sm:p-6 space-y-4">
+        <!-- Kode Referensi & Waktu Bayar -->
+        <div class="p-3.5 rounded-2xl bg-brand-50 dark:bg-deeplake-800 border border-dashed border-brand-400 text-center space-y-1">
+          <span class="text-[10px] font-bold uppercase tracking-widest text-brand-600 dark:text-brand-300 block">No. Referensi / Kode Booking</span>
+          <span id="receipt-code" class="text-lg font-black font-mono text-deeplake-900 dark:text-white tracking-wider block">PC-GP-0000</span>
+          <span id="receipt-paid-at" class="text-[11px] text-deeplake-500 dark:text-deeplake-300 block">Waktu Bayar: -</span>
+        </div>
+
+        <!-- Detail Lapangan & Pemesan -->
+        <div class="space-y-2 text-xs border-b border-dashed border-deeplake-300 dark:border-deeplake-700 pb-3.5">
+          <div class="flex justify-between gap-3">
+            <span class="text-deeplake-500 dark:text-deeplake-300 shrink-0">Lapangan</span>
+            <span id="receipt-court-name" class="font-extrabold text-right text-deeplake-900 dark:text-white">-</span>
+          </div>
+          <div class="flex justify-between gap-3">
+            <span class="text-deeplake-500 dark:text-deeplake-300 shrink-0">Lokasi</span>
+            <span id="receipt-court-location" class="font-medium text-right text-deeplake-600 dark:text-deeplake-200 max-w-[230px]">-</span>
+          </div>
+          <div class="flex justify-between gap-3">
+            <span class="text-deeplake-500 dark:text-deeplake-300 shrink-0">Pemesan / Tim</span>
+            <span id="receipt-customer" class="font-bold text-right text-deeplake-900 dark:text-white">-</span>
+          </div>
+          <div class="flex justify-between gap-3">
+            <span class="text-deeplake-500 dark:text-deeplake-300 shrink-0">Tanggal Main</span>
+            <span id="receipt-date" class="font-bold text-right text-deeplake-900 dark:text-white">-</span>
+          </div>
+          <div class="flex justify-between gap-3">
+            <span class="text-deeplake-500 dark:text-deeplake-300 shrink-0">Jam / Sesi</span>
+            <span id="receipt-slots" class="font-extrabold text-right text-brand-500 dark:text-brand-300">-</span>
+          </div>
+          <div class="flex justify-between gap-3">
+            <span class="text-deeplake-500 dark:text-deeplake-300 shrink-0">Metode Bayar</span>
+            <span class="font-bold text-right text-deeplake-900 dark:text-white">QRIS (Terverifikasi)</span>
+          </div>
+        </div>
+
+        <!-- Rincian Nominal Pembayaran -->
+        <div class="space-y-1.5 text-xs">
+          <div class="flex justify-between">
+            <span class="text-deeplake-500 dark:text-deeplake-300">Tarif Sewa Lapangan</span>
+            <span id="receipt-subtotal" class="font-semibold text-deeplake-800 dark:text-deeplake-100">Rp0</span>
+          </div>
+          <div class="flex justify-between text-wisteria-600 dark:text-wisteria-300">
+            <span>Biaya Admin (2,5%)</span>
+            <span id="receipt-admin-fee" class="font-semibold">Rp0</span>
+          </div>
+          <div class="pt-2.5 mt-1 border-t border-deeplake-200 dark:border-deeplake-700 flex justify-between items-center">
+            <span class="text-sm font-extrabold text-deeplake-900 dark:text-white">Total Dibayar</span>
+            <span id="receipt-total" class="text-xl font-black text-brand-500 dark:text-brand-300">Rp0</span>
+          </div>
+        </div>
+
+        <!-- Catatan Sah Bukti Pembayaran -->
+        <div class="p-2.5 rounded-xl bg-deeplake-50 dark:bg-deeplake-800 text-[11px] text-center text-deeplake-600 dark:text-deeplake-200">
+          Tunjukkan struk ini kepada pengelola lapangan saat tiba di lokasi sebagai bukti pembayaran sah.
+        </div>
+
+        <!-- Tombol Simpan / Salin / Tutup -->
+        <div class="grid grid-cols-2 gap-2 pt-1">
+          <button type="button" onclick="downloadReceiptImage()" class="py-2.5 px-3 rounded-xl bg-brand-500 hover:bg-brand-600 text-white text-xs font-bold shadow-md shadow-brand-500/20 flex items-center justify-center gap-1.5 transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3" />
+            </svg>
+            <span>Simpan Struk (PNG)</span>
+          </button>
+          <button type="button" onclick="copyReceiptText()" class="py-2.5 px-3 rounded-xl bg-deeplake-600 hover:bg-deeplake-700 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <rect x="9" y="9" width="13" height="13" rx="2" />
+              <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" />
+            </svg>
+            <span>Salin Bukti</span>
+          </button>
+        </div>
+        <button type="button" onclick="closeReceiptModal()" class="w-full py-2.5 px-4 rounded-xl bg-deeplake-100 dark:bg-deeplake-800 hover:bg-deeplake-200 dark:hover:bg-deeplake-700 text-deeplake-700 dark:text-deeplake-200 font-semibold text-xs transition-colors">
+          Selesai & Tutup
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL GANTI FOTO LAPANGAN (ADMIN WEB & PEMILIK LAPANGAN) ==================== -->
+  <div id="photo-modal" class="hidden fixed inset-0 z-50 bg-deeplake-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-deeplake-900 rounded-3xl max-w-md w-full border border-deeplake-200 dark:border-deeplake-700 shadow-2xl overflow-hidden animate-fade-up">
+      <div class="p-5 sm:p-6 border-b border-deeplake-200 dark:border-deeplake-700 flex items-center justify-between">
+        <div>
+          <span id="photo-modal-role-label" class="text-[11px] font-bold uppercase tracking-wider text-brand-500 dark:text-brand-300">Pengaturan Foto</span>
+          <h3 id="photo-modal-title" class="text-lg font-extrabold text-deeplake-900 dark:text-white">Ganti Foto Lapangan</h3>
+        </div>
+        <button type="button" onclick="closePhotoModal()" class="w-8 h-8 rounded-full bg-deeplake-100 dark:bg-deeplake-800 hover:bg-deeplake-200 dark:hover:bg-deeplake-700 flex items-center justify-center font-bold">✕</button>
+      </div>
+
+      <div class="p-5 sm:p-6 space-y-4">
+        <div class="relative h-44 rounded-2xl overflow-hidden bg-deeplake-100 dark:bg-deeplake-800 border border-deeplake-200 dark:border-deeplake-700">
+          <img id="photo-preview-img" src="" alt="Pratinjau Foto" class="w-full h-full object-cover" />
+        </div>
+
+        <div>
+          <label for="photo-file-input" class="block text-xs font-bold text-deeplake-700 dark:text-deeplake-200 mb-1.5">1. Unggah Foto dari HP / Komputer</label>
+          <input type="file" id="photo-file-input" accept="image/*" onchange="handlePhotoFileUpload(event)" class="w-full text-xs text-deeplake-600 dark:text-deeplake-300 file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-brand-500 file:text-white hover:file:bg-brand-600 cursor-pointer" />
+        </div>
+
+        <div>
+          <label for="photo-url-input" class="block text-xs font-bold text-deeplake-700 dark:text-deeplake-200 mb-1.5">2. Atau Tempel Link / Nama File Foto</label>
+          <input type="text" id="photo-url-input" oninput="handlePhotoUrlInput(this.value)" placeholder="https://... atau nama-file.jpg" class="w-full px-3.5 py-2.5 rounded-xl bg-deeplake-50 dark:bg-deeplake-800 border border-deeplake-300 dark:border-deeplake-600 text-xs focus:outline-none focus:ring-2 focus:ring-cadet-500" />
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-2 pt-2">
+          <button type="button" onclick="saveCustomPhoto()" class="flex-1 py-2.5 px-4 rounded-xl bg-brand-500 hover:bg-brand-600 text-white text-xs sm:text-sm font-bold shadow-md shadow-brand-500/20 transition-colors">
+            Simpan Foto
+          </button>
+          <button type="button" onclick="resetCustomPhoto()" class="py-2.5 px-4 rounded-xl bg-deeplake-100 dark:bg-deeplake-800 hover:bg-deeplake-200 dark:hover:bg-deeplake-700 text-deeplake-700 dark:text-deeplake-200 text-xs sm:text-sm font-semibold transition-colors">
+            Reset Awal
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL LOGIN SATU PINTU (ADMIN & PEMILIK LAPANGAN BEDA PIN) ==================== -->
+  <div id="role-modal" class="hidden fixed inset-0 z-50 bg-deeplake-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-deeplake-900 rounded-3xl max-w-sm w-full border border-deeplake-200 dark:border-deeplake-700 shadow-2xl overflow-hidden animate-fade-up">
+      <div class="p-5 sm:p-6 border-b border-deeplake-200 dark:border-deeplake-700 flex items-center justify-between">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-cadet-500 dark:text-cadet-300">Akses Pengelola</span>
+          <h3 class="text-lg font-extrabold text-deeplake-900 dark:text-white">Masuk Admin / Pemilik</h3>
+        </div>
+        <button type="button" onclick="closeRoleModal()" class="w-8 h-8 rounded-full bg-deeplake-100 dark:bg-deeplake-800 hover:bg-deeplake-200 dark:hover:bg-deeplake-700 flex items-center justify-center font-bold">✕</button>
+      </div>
+
+      <form onsubmit="submitUnifiedPinLogin(event)" class="p-5 sm:p-6 space-y-4">
+        <p class="text-xs text-deeplake-600 dark:text-deeplake-300 leading-relaxed">
+          Masukkan password / PIN sesuai akun pengelola Anda (<strong>Pemilik Lapangan</strong> atau <strong>Admin Web</strong>).
+        </p>
+
+        <div>
+          <label for="unified-pin-input" class="block text-xs font-bold text-deeplake-700 dark:text-deeplake-200 mb-1.5">Password / PIN Pengelola</label>
+          <input type="password" id="unified-pin-input" required placeholder="Masukkan password / PIN..." class="w-full px-4 py-2.5 rounded-xl bg-deeplake-50 dark:bg-deeplake-800 border border-deeplake-300 dark:border-deeplake-600 text-sm tracking-wider focus:outline-none focus:ring-2 focus:ring-cadet-500" />
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-brand-500 hover:bg-brand-600 text-white text-sm font-bold shadow-md shadow-brand-500/25 transition-colors">
+            Masuk
+          </button>
+          <button id="switch-to-customer-btn" type="button" onclick="logoutSpecialRole(); closeRoleModal();" class="hidden w-full py-2 px-4 rounded-xl bg-deeplake-100 dark:bg-deeplake-800 hover:bg-deeplake-200 dark:hover:bg-deeplake-700 text-deeplake-700 dark:text-deeplake-200 text-xs font-semibold transition-colors">
+            Kembali ke Mode Pelanggan
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL EDIT PESANAN (USER PEMILIK LAPANGAN) ==================== -->
+  <div id="edit-order-modal" class="hidden fixed inset-0 z-50 bg-deeplake-950/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white dark:bg-deeplake-900 rounded-3xl max-w-lg w-full border border-deeplake-200 dark:border-deeplake-700 shadow-2xl overflow-hidden animate-fade-up my-auto">
+      <div class="p-5 sm:p-6 border-b border-deeplake-200 dark:border-deeplake-700 flex items-center justify-between">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-brand-500 dark:text-brand-300">Panel Kelola Pemilik Lapangan</span>
+          <h3 id="edit-order-modal-title" class="text-lg font-extrabold text-deeplake-900 dark:text-white">Edit Pesanan Lapangan</h3>
+        </div>
+        <button type="button" onclick="closeEditOrderModal()" class="w-8 h-8 rounded-full bg-deeplake-100 dark:bg-deeplake-800 hover:bg-deeplake-200 dark:hover:bg-deeplake-700 flex items-center justify-center font-bold">✕</button>
+      </div>
+
+      <form onsubmit="saveEditedOrder(event)" class="p-5 sm:p-6 space-y-4">
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div>
+            <label for="edit-order-court" class="block text-xs font-bold text-deeplake-700 dark:text-deeplake-200 mb-1">Lapangan</label>
+            <select id="edit-order-court" onchange="renderEditOrderSlots()" class="w-full px-3.5 py-2.5 rounded-xl bg-deeplake-50 dark:bg-deeplake-800 border border-deeplake-300 dark:border-deeplake-600 text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-cadet-500">
+              <!-- Diisi oleh JS -->
+            </select>
+          </div>
+          <div>
+            <label for="edit-order-date" class="block text-xs font-bold text-deeplake-700 dark:text-deeplake-200 mb-1">Tanggal Main</label>
+            <input type="date" id="edit-order-date" onchange="renderEditOrderSlots()" required class="w-full px-3.5 py-2.5 rounded-xl bg-deeplake-50 dark:bg-deeplake-800 border border-deeplake-300 dark:border-deeplake-600 text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-cadet-500" />
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div>
+            <label for="edit-order-name" class="block text-xs font-bold text-deeplake-700 dark:text-deeplake-200 mb-1">Nama Pemesan / Tim *</label>
+            <input type="text" id="edit-order-name" required placeholder="Nama pemesan" class="w-full px-3.5 py-2.5 rounded-xl bg-deeplake-50 dark:bg-deeplake-800 border border-deeplake-300 dark:border-deeplake-600 text-sm focus:outline-none focus:ring-2 focus:ring-cadet-500" />
+          </div>
+          <div>
+            <label for="edit-order-phone" class="block text-xs font-bold text-deeplake-700 dark:text-deeplake-200 mb-1">No. HP Pemesan</label>
+            <input type="tel" id="edit-order-phone" placeholder="08xxxxxxxxxx" class="w-full px-3.5 py-2.5 rounded-xl bg-deeplake-50 dark:bg-deeplake-800 border border-deeplake-300 dark:border-deeplake-600 text-sm focus:outline-none focus:ring-2 focus:ring-cadet-500" />
+          </div>
+        </div>
+
+        <!-- Pilih / Ubah Jam Main (Jam terpilih otomatis hijau di jadwal utama) -->
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label class="text-xs font-bold text-deeplake-700 dark:text-deeplake-200">Pilih / Ubah Jam Main (Otomatis Hijau Setelah Disimpan)</label>
+            <span id="edit-order-selected-count" class="text-[11px] font-bold text-brand-500 dark:text-brand-300">0 dipilih</span>
+          </div>
+          <div id="edit-order-slots-grid" class="grid grid-cols-3 sm:grid-cols-4 gap-2 max-h-44 overflow-y-auto p-2 rounded-2xl bg-deeplake-50 dark:bg-deeplake-800/80 border border-deeplake-200 dark:border-deeplake-700">
+            <!-- Diisi oleh JS -->
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div>
+            <label for="edit-order-status" class="block text-xs font-bold text-deeplake-700 dark:text-deeplake-200 mb-1">Status Pesanan</label>
+            <select id="edit-order-status" class="w-full px-3.5 py-2.5 rounded-xl bg-deeplake-50 dark:bg-deeplake-800 border border-deeplake-300 dark:border-deeplake-600 text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-cadet-500">
+              <option value="Lunas (QRIS)">Lunas (QRIS) — Jam Hijau</option>
+              <option value="Menunggu Pembayaran QRIS">Menunggu Pembayaran QRIS — Jam Hijau</option>
+              <option value="Dibatalkan">Dibatalkan — Kosongkan Jam</option>
+            </select>
+          </div>
+          <div>
+            <label for="edit-order-notes" class="block text-xs font-bold text-deeplake-700 dark:text-deeplake-200 mb-1">Catatan</label>
+            <input type="text" id="edit-order-notes" placeholder="Catatan tambahan..." class="w-full px-3.5 py-2.5 rounded-xl bg-deeplake-50 dark:bg-deeplake-800 border border-deeplake-300 dark:border-deeplake-600 text-sm focus:outline-none focus:ring-2 focus:ring-cadet-500" />
+          </div>
+        </div>
+
+        <div class="p-3 rounded-2xl bg-deeplake-50 dark:bg-deeplake-800 flex items-center justify-between text-xs sm:text-sm border border-deeplake-200 dark:border-deeplake-700">
+          <span class="text-deeplake-600 dark:text-deeplake-200">Total (Termasuk Admin 2,5%):</span>
+          <span id="edit-order-total-display" class="font-black text-brand-500 dark:text-brand-300">Rp0</span>
+        </div>
+
+        <div class="flex gap-2.5 pt-1">
+          <button type="submit" class="flex-1 py-3 px-4 rounded-xl bg-brand-500 hover:bg-brand-600 text-white text-xs sm:text-sm font-bold shadow-md shadow-brand-500/25 transition-colors">
+            Simpan Perubahan Pesanan
+          </button>
+          <button type="button" onclick="closeEditOrderModal()" class="py-3 px-4 rounded-xl bg-deeplake-100 dark:bg-deeplake-800 hover:bg-deeplake-200 dark:hover:bg-deeplake-700 text-deeplake-700 dark:text-deeplake-200 text-xs sm:text-sm font-semibold">
+            Batal
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL KELOLA BARCODE QRIS (USER PEMILIK LAPANGAN) ==================== -->
+  <div id="owner-qris-modal" class="hidden fixed inset-0 z-50 bg-deeplake-950/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white dark:bg-deeplake-900 rounded-3xl max-w-md w-full border border-deeplake-200 dark:border-deeplake-700 shadow-2xl overflow-hidden animate-fade-up my-auto">
+      <div class="p-5 sm:p-6 border-b border-deeplake-200 dark:border-deeplake-700 flex items-center justify-between">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-cadet-500 dark:text-cadet-300">User Pemilik Lapangan</span>
+          <h3 class="text-lg font-extrabold text-deeplake-900 dark:text-white">Barcode QRIS Milik Lapangan</h3>
+        </div>
+        <button type="button" onclick="closeOwnerQrisModal()" class="w-8 h-8 rounded-full bg-deeplake-100 dark:bg-deeplake-800 hover:bg-deeplake-200 dark:hover:bg-deeplake-700 flex items-center justify-center font-bold">✕</button>
+      </div>
+
+      <div class="p-5 sm:p-6 space-y-4">
+        <div>
+          <span class="block text-xs font-bold text-deeplake-700 dark:text-deeplake-200 mb-1.5">Lapangan Milik Anda</span>
+          <div id="qris-modal-court-name" class="w-full px-3.5 py-2.5 rounded-xl bg-cadet-50 dark:bg-deeplake-800 border border-cadet-200 dark:border-cadet-700 text-xs sm:text-sm font-extrabold text-cadet-700 dark:text-cadet-200">
+            -
+          </div>
+        </div>
+
+        <!-- Pratinjau Barcode QRIS -->
+        <div class="p-4 rounded-2xl bg-white border-2 border-cadet-500/35 flex flex-col items-center justify-center text-center">
+          <span id="qris-modal-status-label" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-deeplake-100 text-deeplake-600 mb-2">Belum ada barcode kustom</span>
+          <div id="qris-modal-preview-box" class="w-44 h-44 p-2 bg-white rounded-xl border border-deeplake-200 flex items-center justify-center overflow-hidden">
+            <!-- Pratinjau barcode diisi oleh JS -->
+          </div>
+          <span class="text-[11px] text-deeplake-500 mt-2">Barcode ini akan muncul saat pelanggan membayar sewa lapangan Anda.</span>
+        </div>
+
+        <div>
+          <label for="qris-modal-file-input" class="block text-xs font-bold text-deeplake-700 dark:text-deeplake-200 mb-1.5">1. Unggah Gambar Barcode QRIS (JPG / PNG)</label>
+          <input type="file" id="qris-modal-file-input" accept="image/*" onchange="handleOwnerQrisFileUpload(event)" class="w-full text-xs text-deeplake-600 dark:text-deeplake-300 file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-cadet-500 file:text-white hover:file:bg-cadet-600 cursor-pointer" />
+        </div>
+
+        <div>
+          <label for="qris-modal-url-input" class="block text-xs font-bold text-deeplake-700 dark:text-deeplake-200 mb-1.5">2. Atau Tempel Link Gambar Barcode QRIS</label>
+          <input type="text" id="qris-modal-url-input" oninput="handleOwnerQrisUrlInput(this.value)" placeholder="https://... atau barcode-qris.png" class="w-full px-3.5 py-2.5 rounded-xl bg-deeplake-50 dark:bg-deeplake-800 border border-deeplake-300 dark:border-deeplake-600 text-xs focus:outline-none focus:ring-2 focus:ring-cadet-500" />
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-2 pt-1">
+          <button type="button" onclick="saveOwnerQrisBarcode()" class="flex-1 py-2.5 px-4 rounded-xl bg-cadet-500 hover:bg-cadet-600 text-white text-xs sm:text-sm font-bold shadow-md shadow-cadet-500/20 transition-colors">
+            Simpan Barcode QRIS
+          </button>
+          <button type="button" onclick="resetOwnerQrisBarcode()" class="py-2.5 px-4 rounded-xl bg-deeplake-100 dark:bg-deeplake-800 hover:bg-deeplake-200 dark:hover:bg-deeplake-700 text-deeplake-700 dark:text-deeplake-200 text-xs sm:text-sm font-semibold transition-colors">
+            Hapus Barcode
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL UBAH PASSWORD (USER PEMILIK LAPANGAN) ==================== -->
+  <div id="owner-password-modal" class="hidden fixed inset-0 z-50 bg-deeplake-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-deeplake-900 rounded-3xl max-w-sm w-full border border-deeplake-200 dark:border-deeplake-700 shadow-2xl overflow-hidden animate-fade-up">
+      <div class="p-5 sm:p-6 border-b border-deeplake-200 dark:border-deeplake-700 flex items-center justify-between">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-brand-500 dark:text-brand-300">Keamanan Akun Pemilik</span>
+          <h3 class="text-lg font-extrabold text-deeplake-900 dark:text-white">Ubah Password Pemilik</h3>
+        </div>
+        <button type="button" onclick="closeOwnerPasswordModal()" class="w-8 h-8 rounded-full bg-deeplake-100 dark:bg-deeplake-800 hover:bg-deeplake-200 dark:hover:bg-deeplake-700 flex items-center justify-center font-bold">✕</button>
+      </div>
+
+      <form onsubmit="submitChangeOwnerPassword(event)" class="p-5 sm:p-6 space-y-4">
+        <p class="text-xs text-deeplake-600 dark:text-deeplake-300 leading-relaxed">
+          Ubah password / PIN akses <strong>Pemilik Lapangan</strong> sesuai keinginan Anda (minimal 4 karakter).
+        </p>
+
+        <div>
+          <label for="owner-current-pw" class="block text-xs font-bold text-deeplake-700 dark:text-deeplake-200 mb-1">Password Saat Ini *</label>
+          <input type="password" id="owner-current-pw" required placeholder="Masukkan password saat ini..." class="w-full px-3.5 py-2.5 rounded-xl bg-deeplake-50 dark:bg-deeplake-800 border border-deeplake-300 dark:border-deeplake-600 text-sm focus:outline-none focus:ring-2 focus:ring-cadet-500" />
+        </div>
+
+        <div>
+          <label for="owner-new-pw" class="block text-xs font-bold text-deeplake-700 dark:text-deeplake-200 mb-1">Password Baru *</label>
+          <input type="password" id="owner-new-pw" required minlength="4" placeholder="Minimal 4 karakter / angka..." class="w-full px-3.5 py-2.5 rounded-xl bg-deeplake-50 dark:bg-deeplake-800 border border-deeplake-300 dark:border-deeplake-600 text-sm focus:outline-none focus:ring-2 focus:ring-cadet-500" />
+        </div>
+
+        <div>
+          <label for="owner-confirm-pw" class="block text-xs font-bold text-deeplake-700 dark:text-deeplake-200 mb-1">Konfirmasi Password Baru *</label>
+          <input type="password" id="owner-confirm-pw" required minlength="4" placeholder="Ulangi password baru..." class="w-full px-3.5 py-2.5 rounded-xl bg-deeplake-50 dark:bg-deeplake-800 border border-deeplake-300 dark:border-deeplake-600 text-sm focus:outline-none focus:ring-2 focus:ring-cadet-500" />
+        </div>
+
+        <div class="flex gap-2 pt-1">
+          <button type="submit" class="flex-1 py-2.5 px-4 rounded-xl bg-brand-500 hover:bg-brand-600 text-white text-xs sm:text-sm font-bold shadow-md shadow-brand-500/20 transition-colors">
+            Simpan Password
+          </button>
+          <button type="button" onclick="closeOwnerPasswordModal()" class="py-2.5 px-4 rounded-xl bg-deeplake-100 dark:bg-deeplake-800 hover:bg-deeplake-200 dark:hover:bg-deeplake-700 text-deeplake-700 dark:text-deeplake-200 text-xs sm:text-sm font-semibold">
+            Batal
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <script>
+    // Kredensial berbeda untuk satu tombol masuk: Admin Web vs masing-masing Pemilik Lapangan (terpisah)
+    const ADMIN_PIN = '123456';
+    const DEFAULT_OWNER_PINS = {
+      'buana-futsal': '1101',
+      'green-mini-soccer': '1102',
+      'san-bao-lung-futsal': '1103',
+      'bmc-stadium-futsal': '1104',
+      'lapangan-pongangan': '1105',
+      'maulana-badminton': '1106',
+      'ena-badminton': '1107',
+      'graha-harida': '1108',
+      'ardan-sport': '1109',
+      'malon-sport': '1110',
+      'wonosari-badminton': '1111'
+    };
+    const ADMIN_FEE_RATE = 0.025; // Biaya admin pembayaran 2,5%
+    const DEFAULT_HERO_IMAGE = 'https://images.unsplash.com/photo-1575361204480-aadea25e6e68?auto=format&fit=crop&w=900&q=80';
+    const HOURLY_SLOTS = [
+      '06:00', '07:00', '08:00', '09:00', '10:00', '11:00',
+      '12:00', '13:00', '14:00', '15:00', '16:00', '17:00',
+      '18:00', '19:00', '20:00', '21:00', '22:00', '23:00'
+    ];
+    const SESSION_SLOTS = ['Sesi Pagi', 'Sesi Siang', 'Sesi Sore', 'Sesi Malam'];
+
+    /**
+     * Data Master 11 Lapangan di Kecamatan Gunungpati, Kota Semarang
+     * Sesuai dengan informasi resmi yang diberikan tanpa penambahan harga/fasilitas fiktif.
+     */
+    const COURTS_DATA = [
+      {
+        id: 'buana-futsal',
+        name: 'Buana Futsal',
+        category: 'Futsal',
+        locationLabel: 'Lokasi',
+        location: 'Sekaran, Kecamatan Gunungpati, Kota Semarang, Jawa Tengah 50229.',
+        pricingType: 'weekday_weekend',
+        weekdayPrice: 150000,
+        weekendPrice: 195000,
+        priceDisplay: ['Weekday: Rp150.000/jam', 'Weekend: Rp195.000/jam'],
+        phone: '083185835530',
+        image: 'https://images.unsplash.com/photo-1575361204480-aadea25e6e68?auto=format&fit=crop&w=800&q=80',
+        fallback: 'https://placehold.co/800x500/065f46/ffffff?text=Buana+Futsal'
+      },
+      {
+        id: 'green-mini-soccer',
+        name: 'Green Mini Soccer',
+        category: 'Mini Soccer',
+        locationLabel: 'Lokasi',
+        location: 'Ngijo, Kecamatan Gunungpati, Kota Semarang, Jawa Tengah 50228.',
+        pricingType: 'time_range',
+        dayPrice: 250000,
+        nightPrice: 350000,
+        priceDisplay: ['Pukul 06.00–15.00: Rp250.000', 'Pukul 15.00–24.00: Rp350.000'],
+        phone: '081227950651',
+        image: 'https://images.unsplash.com/photo-1529900748604-07564a03e7a6?auto=format&fit=crop&w=800&q=80',
+        fallback: 'https://placehold.co/800x500/047857/ffffff?text=Green+Mini+Soccer'
+      },
+      {
+        id: 'san-bao-lung-futsal',
+        name: 'San Bao Lung Futsal',
+        category: 'Futsal',
+        locationLabel: 'Alamat',
+        location: 'Jl. Cempaka Sari III No. 4, Sekaran, Gunungpati, Semarang, Jawa Tengah 50229.',
+        pricingType: 'weekday_weekend',
+        weekdayPrice: 150000,
+        weekendPrice: 195000,
+        priceDisplay: ['Weekday: Rp150.000/jam', 'Weekend: Rp195.000/jam'],
+        phone: '083185835530',
+        image: 'https://images.unsplash.com/photo-1518604666860-9ed391f76460?auto=format&fit=crop&w=800&q=80',
+        fallback: 'https://placehold.co/800x500/064e3b/ffffff?text=San+Bao+Lung+Futsal'
+      },
+      {
+        id: 'bmc-stadium-futsal',
+        name: 'BMC Stadium Futsal',
+        category: 'Futsal',
+        locationLabel: 'Alamat',
+        location: 'W9H2+776, Cepoko, Gunungpati, Kota Semarang, Jawa Tengah 50223.',
+        pricingType: 'weekday_weekend',
+        weekdayPrice: 150000,
+        weekendPrice: 195000,
+        priceDisplay: ['Weekday: Rp150.000/jam', 'Weekend: Rp195.000/jam'],
+        phone: '083185835530',
+        image: 'https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=800&q=80',
+        fallback: 'https://placehold.co/800x500/065f46/ffffff?text=BMC+Stadium+Futsal'
+      },
+      {
+        id: 'lapangan-pongangan',
+        name: 'Lapangan Pongangan',
+        category: 'Lapangan bola',
+        locationLabel: 'Lokasi',
+        location: 'Kelurahan Pongangan, Kecamatan Gunungpati, Kota Semarang, Jawa Tengah 50229.',
+        pricingType: 'flat_session',
+        sessionPrice: 250000,
+        priceDisplay: ['Rp250.000/sesi'],
+        phone: '0895375433731',
+        image: 'https://images.unsplash.com/photo-1459865264687-595d652de67e?auto=format&fit=crop&w=800&q=80',
+        fallback: 'https://placehold.co/800x500/047857/ffffff?text=Lapangan+Pongangan'
+      },
+      {
+        id: 'maulana-badminton',
+        name: 'Maulana',
+        category: 'Badminton',
+        locationLabel: 'Alamat',
+        location: 'Gang Kalimasada 2A, Sekaran, Gunungpati, Semarang, Jawa Tengah 50229.',
+        pricingType: 'flat_hour',
+        hourlyPrice: 30000,
+        priceDisplay: ['Rp30.000/jam'],
+        phone: '085643399676',
+        image: 'https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?auto=format&fit=crop&w=800&q=80',
+        fallback: 'https://placehold.co/800x500/065f46/ffffff?text=Maulana+Badminton'
+      },
+      {
+        id: 'ena-badminton',
+        name: 'Ena',
+        category: 'Badminton',
+        locationLabel: 'Alamat',
+        location: 'Gang Jeruk, RT 01/RW 01, Sekaran, Gunungpati, Semarang, Jawa Tengah 50229.',
+        pricingType: 'flat_hour',
+        hourlyPrice: 30000,
+        priceDisplay: ['Rp30.000/jam'],
+        phone: '087819422404',
+        image: 'https://images.unsplash.com/photo-1613918431703-aa50889e3be9?auto=format&fit=crop&w=800&q=80',
+        fallback: 'https://placehold.co/800x500/047857/ffffff?text=Ena+Badminton'
+      },
+      {
+        id: 'graha-harida',
+        name: 'GOR Badminton Graha Harida',
+        category: 'Badminton',
+        locationLabel: 'Alamat',
+        location: 'Jl. Dewi Sartika Barat No. 99, Sukorejo, Gunungpati, Semarang, Jawa Tengah 50221.',
+        pricingType: 'flat_hour',
+        hourlyPrice: 35000,
+        priceDisplay: ['Rp35.000/jam'],
+        phone: '0895348289952',
+        image: 'https://images.unsplash.com/photo-1521537634581-0dced2fee2ef?auto=format&fit=crop&w=800&q=80',
+        fallback: 'https://placehold.co/800x500/064e3b/ffffff?text=GOR+Graha+Harida'
+      },
+      {
+        id: 'ardan-sport',
+        name: 'Ardan Sport',
+        category: 'Badminton',
+        locationLabel: 'Lokasi',
+        location: 'Ampel Gading, Gunungpati, Kota Semarang, Jawa Tengah.',
+        pricingType: 'flat_hour',
+        hourlyPrice: 30000,
+        priceDisplay: ['Rp30.000/jam'],
+        phone: '08122513168',
+        image: 'https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?auto=format&fit=crop&w=800&q=80',
+        fallback: 'https://placehold.co/800x500/065f46/ffffff?text=Ardan+Sport'
+      },
+      {
+        id: 'malon-sport',
+        name: 'Malon Sport',
+        category: 'Badminton',
+        locationLabel: 'Alamat',
+        location: 'Jl. Malon No. 20, Kampung Perengsari No. 04/03, Gunungpati, Semarang, Jawa Tengah 50229.',
+        pricingType: 'weekday_weekend',
+        weekdayPrice: 25000,
+        weekendPrice: 30000,
+        priceDisplay: ['Weekday: Rp25.000/jam', 'Weekend: Rp30.000/jam'],
+        phone: '082137036287',
+        image: 'https://images.unsplash.com/photo-1613918431703-aa50889e3be9?auto=format&fit=crop&w=800&q=80',
+        fallback: 'https://placehold.co/800x500/047857/ffffff?text=Malon+Sport'
+      },
+      {
+        id: 'wonosari-badminton',
+        name: 'Wonosari Badminton',
+        category: 'Badminton',
+        locationLabel: 'Alamat',
+        location: 'Jl. Wonosari, Plalangan, Gunungpati, Semarang, Jawa Tengah 50225.',
+        pricingType: 'flat_hour',
+        hourlyPrice: 25000,
+        priceDisplay: ['Rp25.000/jam'],
+        phone: '088980817053',
+        image: 'https://images.unsplash.com/photo-1521537634581-0dced2fee2ef?auto=format&fit=crop&w=800&q=80',
+        fallback: 'https://placehold.co/800x500/064e3b/ffffff?text=Wonosari+Badminton'
+      }
+    ];
+
+    var state = {
+      selectedFilter: 'all',
+      selectedCourtId: COURTS_DATA[0].id,
+      selectedDate: '',
+      selectedSlots: [],
+      bookings: [],
+      lastSummaryText: '',
+      activeQrisBookingCode: null,
+      activeReceiptBooking: null,
+      customPhotos: {},
+      courtQrisBarcodes: {},
+      ownerPins: { ...DEFAULT_OWNER_PINS },
+      currentRole: 'customer',
+      loggedInOwnerCourtId: null,
+      isAdmin: false,
+      logoTapCount: 0,
+      logoTapTimer: null,
+      editingOrderCode: null,
+      editOrderSlots: [],
+      editingQrisCourtId: null,
+      pendingQrisDataUrl: '',
+      editingPhotoTarget: null,
+      pendingPhotoDataUrl: ''
+    };
+
+    function formatRupiah(amount) {
+      return 'Rp' + Number(amount || 0).toLocaleString('id-ID');
+    }
+
+    function isWeekendDate(dateStr) {
+      if (!dateStr) return false;
+      const parts = dateStr.split('-').map(Number);
+      if (parts.length !== 3) return false;
+      const dateObj = new Date(parts[0], parts[1] - 1, parts[2]);
+      const day = dateObj.getDay();
+      return day === 0 || day === 6;
+    }
+
+    function getSlotPrice(court, slot, dateStr) {
+      if (!court) return 0;
+      if (court.pricingType === 'weekday_weekend') {
+        return isWeekendDate(dateStr) ? court.weekendPrice : court.weekdayPrice;
+      }
+      if (court.pricingType === 'time_range') {
+        const hour = parseInt(String(slot).split(':')[0], 10);
+        return (hour >= 6 && hour < 15) ? court.dayPrice : court.nightPrice;
+      }
+      if (court.pricingType === 'flat_session') {
+        return court.sessionPrice;
+      }
+      return court.hourlyPrice || 0;
+    }
+
+    function calculatePaymentBreakdown(court, slots, dateStr) {
+      const subtotal = (slots || []).reduce((sum, s) => sum + getSlotPrice(court, s, dateStr), 0);
+      const adminFee = Math.round(subtotal * ADMIN_FEE_RATE);
+      const total = subtotal + adminFee;
+      return { subtotal, adminFee, total };
+    }
+
+    function getBookedSlotsMap(courtId, dateStr, ignoreOrderCode = null) {
+      const map = {};
+      state.bookings.forEach(b => {
+        if (b.status === 'Dibatalkan') return;
+        if (b.courtId !== courtId || b.date !== dateStr) return;
+        if (ignoreOrderCode && b.code === ignoreOrderCode) return;
+        (b.slots || []).forEach(slot => {
+          map[slot] = b;
+        });
+      });
+      return map;
+    }
+
+    function copyTextToClipboard(text, successMsg) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        if (successMsg) showToast(successMsg);
+      } catch (e) {
+        showToast('Gagal menyalin teks.', 'error');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+
+      const toast = document.createElement('div');
+      const bgClass = type === 'error'
+        ? 'bg-wisteria-600 text-white border-wisteria-400'
+        : 'bg-deeplake-600 dark:bg-deeplake-800 text-white border-brand-400/50';
+
+      toast.className = `pointer-events-auto px-4 py-3 rounded-2xl border shadow-xl text-xs sm:text-sm font-semibold flex items-center justify-between gap-3 animate-fade-up ${bgClass}`;
+      toast.innerHTML = `
+        <span>${message}</span>
+        <button type="button" onclick="this.parentElement.remove()" class="opacity-75 hover:opacity-100 font-bold">✕</button>
+      `;
+
+      container.appendChild(toast);
+      setTimeout(() => {
+        if (toast.parentElement) toast.remove();
+      }, 3600);
+    }
+
+    function initTheme() {
+      try {
+        const savedTheme = localStorage.getItem('playcourt_theme');
+        if (savedTheme === 'dark') {
+          document.documentElement.classList.add('dark');
+        } else if (savedTheme === 'light') {
+          document.documentElement.classList.remove('dark');
+        }
+      } catch (e) {}
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      try {
+        localStorage.setItem('playcourt_theme', isDark ? 'dark' : 'light');
+      } catch (e) {}
+    }
+
+    function initDates() {
+      const now = new Date();
+      const yyyy = now.getFullYear();
+      const mm = String(now.getMonth() + 1).padStart(2, '0');
+      const dd = String(now.getDate()).padStart(2, '0');
+      const todayStr = `${yyyy}-${mm}-${dd}`;
+
+      state.selectedDate = todayStr;
+
+      const heroDate = document.getElementById('hero-date-input');
+      const bookingDate = document.getElementById('booking-date-input');
+      const ownerDate = document.getElementById('owner-date-filter');
+
+      if (heroDate) heroDate.value = todayStr;
+      if (bookingDate) bookingDate.value = todayStr;
+      if (ownerDate) ownerDate.value = todayStr;
+    }
+
+    function applyHeroSearch() {
+      const sportSelect = document.getElementById('hero-sport-select');
+      const heroDate = document.getElementById('hero-date-input');
+      const bookingDate = document.getElementById('booking-date-input');
+
+      if (heroDate && heroDate.value) {
+        state.selectedDate = heroDate.value;
+        if (bookingDate) bookingDate.value = heroDate.value;
+      }
+
+      if (sportSelect) {
+        filterCourts(sportSelect.value);
+      }
+
+      handleBookingConfigChange();
+      const section = document.getElementById('lapangan');
+      if (section) section.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function filterCourts(category) {
+      state.selectedFilter = category;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        const isMatch = btn.getAttribute('data-filter') === category;
+        if (isMatch) {
+          btn.className = 'filter-btn active px-4 py-2 rounded-xl text-sm font-semibold bg-brand-500 text-white shadow-sm transition-all';
+        } else {
+          btn.className = 'filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white dark:bg-deeplake-800 text-deeplake-700 dark:text-deeplake-200 border border-deeplake-200 dark:border-deeplake-700 hover:border-cadet-500 transition-all';
+        }
+      });
+      renderCourts();
+    }
+
+    function getCourtImage(court) {
+      return state.customPhotos[court.id] || court.image;
+    }
+
+    function applyHeroPhoto() {
+      const heroImg = document.getElementById('hero-featured-img');
+      if (heroImg) {
+        heroImg.src = state.customPhotos['hero'] || DEFAULT_HERO_IMAGE;
+      }
+    }
+
+    function renderCourts() {
+      const grid = document.getElementById('courts-grid');
+      if (!grid) return;
+
+      const searchInput = document.getElementById('court-search-input');
+      const keyword = searchInput ? searchInput.value.trim().toLowerCase() : '';
+
+      const filtered = COURTS_DATA.filter(c => {
+        const matchCategory = state.selectedFilter === 'all' || c.category === state.selectedFilter;
+        const matchKeyword = !keyword ||
+          c.name.toLowerCase().includes(keyword) ||
+          c.location.toLowerCase().includes(keyword) ||
+          c.category.toLowerCase().includes(keyword);
+        return matchCategory && matchKeyword;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full p-10 rounded-3xl bg-white dark:bg-deeplake-900 border border-deeplake-200 dark:border-deeplake-700 text-center text-sm text-deeplake-500">
+            Tidak ada lapangan yang sesuai dengan pencarian "${keyword}".
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(c => {
+        const imgSrc = getCourtImage(c);
+        const canEditThisCourtPhoto = state.currentRole === 'admin' || (state.currentRole === 'owner' && state.loggedInOwnerCourtId === c.id);
+        return `
+          <article class="group rounded-3xl bg-white dark:bg-deeplake-900 border border-deeplake-200/90 dark:border-deeplake-700 overflow-hidden shadow-md hover:shadow-xl transition-all flex flex-col">
+            <div class="relative h-48 bg-deeplake-200 dark:bg-deeplake-800 overflow-hidden border-b-2 border-cadet-500/40">
+              <img
+                src="${imgSrc}"
+                onerror="this.onerror=null;this.src='${c.fallback}';"
+                alt="${c.name}"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-deeplake-600/90 text-white text-xs font-bold backdrop-blur-md border border-white/25">
+                ${c.category}
+              </span>
+              ${canEditThisCourtPhoto ? `
+                <button type="button" onclick="openPhotoModal('${c.id}')" class="absolute top-3 right-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-wisteria-600/95 hover:bg-wisteria-700 text-white text-[11px] font-bold border border-white/25 backdrop-blur-md shadow transition-colors">
+                  <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                    <circle cx="12" cy="13" r="3" />
+                  </svg>
+                  <span>Ganti Foto</span>
+                </button>
+              ` : ''}
+            </div>
+
+            <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-4">
+              <div class="space-y-2.5">
+                <h3 class="text-lg sm:text-xl font-extrabold text-deeplake-900 dark:text-white leading-snug">${c.name}</h3>
+                <p class="text-xs text-deeplake-600 dark:text-deeplake-300 leading-relaxed">
+                  <span class="font-bold text-deeplake-800 dark:text-deeplake-100">${c.locationLabel}:</span> ${c.location}
+                </p>
+
+                <div class="p-3 rounded-2xl bg-brand-50/70 dark:bg-deeplake-800 border border-brand-200/80 dark:border-deeplake-700 space-y-1">
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-deeplake-500 dark:text-deeplake-300 block">Tarif Sewa</span>
+                  ${c.priceDisplay.map(line => `<div class="text-xs sm:text-sm font-bold text-brand-600 dark:text-brand-300">${line}</div>`).join('')}
+                </div>
+              </div>
+
+              <div class="pt-3 border-t border-deeplake-100 dark:border-deeplake-800 space-y-2.5">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="text-deeplake-500 dark:text-deeplake-300">HP: <strong class="font-mono text-deeplake-800 dark:text-deeplake-100">${c.phone}</strong></span>
+                  <button type="button" onclick="copyPhone('${c.phone}')" class="text-cadet-500 dark:text-cadet-300 font-bold hover:underline">
+                    Salin HP
+                  </button>
+                </div>
+
+                <button type="button" onclick="selectCourtForBooking('${c.id}')" class="w-full py-2.5 px-4 rounded-xl bg-brand-500 hover:bg-brand-600 text-white text-xs sm:text-sm font-bold shadow-sm transition-colors">
+                  Pilih Jadwal & Bayar QRIS
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function copyPhone(phone) {
+      copyTextToClipboard(phone, `Nomor HP ${phone} berhasil disalin.`);
+    }
+
+    function selectCourtForBooking(courtId) {
+      state.selectedCourtId = courtId;
+      state.selectedSlots = [];
+      const selectEl = document.getElementById('booking-court-select');
+      if (selectEl) selectEl.value = courtId;
+      handleBookingConfigChange();
+      const bookingSection = document.getElementById('booking');
+      if (bookingSection) bookingSection.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function populateBookingCourtSelect() {
+      const selectEl = document.getElementById('booking-court-select');
+      if (!selectEl) return;
+
+      selectEl.innerHTML = COURTS_DATA.map(c => `
+        <option value="${c.id}">${c.name} (${c.category})</option>
+      `).join('');
+      selectEl.value = state.selectedCourtId;
+    }
+
+    function handleBookingConfigChange() {
+      const selectEl = document.getElementById('booking-court-select');
+      const dateEl = document.getElementById('booking-date-input');
+
+      if (selectEl && selectEl.value) state.selectedCourtId = selectEl.value;
+      if (dateEl && dateEl.value) state.selectedDate = dateEl.value;
+
+      const court = COURTS_DATA.find(c => c.id === state.selectedCourtId) || COURTS_DATA[0];
+      const weekend = isWeekendDate(state.selectedDate);
+
+      const typeEl = document.getElementById('banner-court-type');
+      const dayTypeEl = document.getElementById('banner-day-type');
+      const phoneEl = document.getElementById('banner-court-phone');
+      const nameEl = document.getElementById('banner-court-name');
+      const locEl = document.getElementById('banner-court-location');
+      const priceEl = document.getElementById('banner-court-price');
+      const slotLabelEl = document.getElementById('slot-section-label');
+
+      if (typeEl) typeEl.textContent = court.category;
+      if (dayTypeEl) dayTypeEl.textContent = weekend ? 'Weekend (Sabtu/Minggu)' : 'Weekday (Senin–Jumat)';
+      if (phoneEl) phoneEl.textContent = court.phone;
+      if (nameEl) nameEl.textContent = court.name;
+      if (locEl) locEl.textContent = `${court.locationLabel}: ${court.location}`;
+      if (priceEl) priceEl.textContent = court.priceDisplay.join(' • ');
+      if (slotLabelEl) {
+        slotLabelEl.textContent = court.pricingType === 'flat_session'
+          ? '3. Pilih Sesi Main (Klik untuk Memilih)'
+          : '3. Pilih Jam Main (Klik untuk Memilih)';
+      }
+
+      // Bersihkan slot terpilih yang sudah dibooking orang lain
+      const bookedMap = getBookedSlotsMap(court.id, state.selectedDate);
+      state.selectedSlots = state.selectedSlots.filter(s => !bookedMap[s]);
+
+      renderTimeSlots();
+      updateBookingSummary();
+    }
+
+    function renderTimeSlots() {
+      const grid = document.getElementById('time-slots-grid');
+      if (!grid) return;
+
+      const court = COURTS_DATA.find(c => c.id === state.selectedCourtId) || COURTS_DATA[0];
+      const slotsList = court.pricingType === 'flat_session' ? SESSION_SLOTS : HOURLY_SLOTS;
+      const bookedMap = getBookedSlotsMap(court.id, state.selectedDate);
+
+      grid.innerHTML = slotsList.map(slot => {
+        const bookedOrder = bookedMap[slot];
+        const isSelected = state.selectedSlots.includes(slot);
+        const price = getSlotPrice(court, slot, state.selectedDate);
+
+        if (bookedOrder) {
+          return `
+            <button type="button" disabled title="Sudah dipesan oleh ${bookedOrder.customerName}" class="p-2.5 rounded-2xl bg-brand-500 text-white border border-brand-400 text-left shadow-sm cursor-not-allowed opacity-95">
+              <span class="block text-xs font-extrabold">${slot}</span>
+              <span class="block text-[10px] font-semibold text-brand-100 mt-0.5">✓ Sudah Dipesan</span>
+            </button>
+          `;
+        }
+
+        if (isSelected) {
+          return `
+            <button type="button" onclick="toggleSlotSelection('${slot}')" class="p-2.5 rounded-2xl bg-cadet-500 text-white border-2 border-cadet-300 text-left shadow-md transition-all">
+              <span class="block text-xs font-extrabold">${slot}</span>
+              <span class="block text-[10px] font-semibold text-cadet-100 mt-0.5">${formatRupiah(price)}</span>
+            </button>
+          `;
+        }
+
+        return `
+          <button type="button" onclick="toggleSlotSelection('${slot}')" class="p-2.5 rounded-2xl bg-deeplake-50 hover:bg-brand-50 dark:bg-deeplake-800 dark:hover:bg-deeplake-700 border border-deeplake-200 dark:border-deeplake-700 hover:border-brand-500 text-left transition-all">
+            <span class="block text-xs font-extrabold text-deeplake-900 dark:text-white">${slot}</span>
+            <span class="block text-[10px] font-medium text-deeplake-500 dark:text-deeplake-300 mt-0.5">${formatRupiah(price)}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function toggleSlotSelection(slot) {
+      const idx = state.selectedSlots.indexOf(slot);
+      if (idx >= 0) {
+        state.selectedSlots.splice(idx, 1);
+      } else {
+        state.selectedSlots.push(slot);
+      }
+      renderTimeSlots();
+      updateBookingSummary();
+    }
+
+    function updateBookingSummary() {
+      const court = COURTS_DATA.find(c => c.id === state.selectedCourtId) || COURTS_DATA[0];
+      const sortedSlots = [...state.selectedSlots].sort();
+      const { subtotal, adminFee, total } = calculatePaymentBreakdown(court, sortedSlots, state.selectedDate);
+
+      const slotsEl = document.getElementById('summary-slots');
+      const durationEl = document.getElementById('summary-duration');
+      const subtotalEl = document.getElementById('summary-subtotal');
+      const adminFeeEl = document.getElementById('summary-admin-fee');
+      const totalEl = document.getElementById('summary-total');
+
+      if (slotsEl) slotsEl.textContent = sortedSlots.length ? sortedSlots.join(', ') : 'Belum dipilih';
+      if (durationEl) {
+        const unit = court.pricingType === 'flat_session' ? 'Sesi' : 'Jam';
+        durationEl.textContent = `${sortedSlots.length} ${unit}`;
+      }
+      if (subtotalEl) subtotalEl.textContent = formatRupiah(subtotal);
+      if (adminFeeEl) adminFeeEl.textContent = formatRupiah(adminFee);
+      if (totalEl) totalEl.textContent = formatRupiah(total);
+    }
+
+    function submitBooking(event) {
+      event.preventDefault();
+
+      if (state.selectedSlots.length === 0) {
+        showToast('Silakan pilih minimal 1 jam / sesi bermain terlebih dahulu.', 'error');
+        return;
+      }
+
+      const nameInput = document.getElementById('customer-name');
+      const phoneInput = document.getElementById('customer-phone');
+
+      const customerName = nameInput ? nameInput.value.trim() : '';
+      const customerPhone = phoneInput ? phoneInput.value.trim() : '';
+      const notes = '';
+
+      if (!customerName || !customerPhone) {
+        showToast('Harap isi nama pemesan dan nomor HP.', 'error');
+        return;
+      }
+
+      const court = COURTS_DATA.find(c => c.id === state.selectedCourtId) || COURTS_DATA[0];
+      const sortedSlots = [...state.selectedSlots].sort();
+      const { subtotal, adminFee, total } = calculatePaymentBreakdown(court, sortedSlots, state.selectedDate);
+
+      const randomDigits = Math.floor(1000 + Math.random() * 9000);
+      const code = `PC-GP-${randomDigits}`;
+
+      const bookingObj = {
+        code,
+        courtId: court.id,
+        courtName: court.name,
+        courtCategory: court.category,
+        courtLocation: court.location,
+        courtPhone: court.phone,
+        customerName,
+        customerPhone,
+        notes,
+        date: state.selectedDate,
+        slots: sortedSlots,
+        subtotal,
+        adminFee,
+        total,
+        status: 'Menunggu Pembayaran QRIS',
+        createdAt: new Date().toLocaleString('id-ID')
+      };
+
+      state.bookings.unshift(bookingObj);
+      saveBookingsToStorage();
+
+      state.selectedSlots = [];
+      renderTimeSlots();
+      updateBookingSummary();
+      updateBookingBadge();
+      if (state.currentRole === 'owner') renderOwnerPanel();
+      if (state.currentRole === 'admin') renderAdminPanel();
+
+      openQrisPaymentModal(bookingObj);
+    }
+
+    function renderQrisCodeForBooking(booking) {
+      const container = document.getElementById('qris-svg-container');
+      const badgeEl = document.getElementById('modal-qris-source-badge');
+      if (!container) return;
+
+      const customBarcode = state.courtQrisBarcodes[booking.courtId];
+      if (customBarcode) {
+        if (badgeEl) {
+          badgeEl.textContent = 'Barcode QRIS Pemilik Lapangan';
+          badgeEl.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-brand-100 text-brand-700';
+        }
+        container.innerHTML = `<img src="${customBarcode}" alt="QRIS ${booking.courtName}" class="w-full h-full object-contain" />`;
+        return;
+      }
+
+      if (badgeEl) {
+        badgeEl.textContent = 'QRIS Standar PlayCourt';
+        badgeEl.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-cadet-100 text-cadet-700';
+      }
+
+      // Generate deterministic QR-like SVG pattern based on booking code
+      let seed = 0;
+      for (let i = 0; i < booking.code.length; i++) {
+        seed = (seed * 31 + booking.code.charCodeAt(i)) % 9973;
+      }
+
+      const size = 21;
+      let rects = '';
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          const inTopLeft = r < 7 && c < 7;
+          const inTopRight = r < 7 && c >= size - 7;
+          const inBottomLeft = r >= size - 7 && c < 7;
+
+          let filled = false;
+          if (inTopLeft || inTopRight || inBottomLeft) {
+            const lr = inBottomLeft ? r - (size - 7) : r;
+            const lc = inTopRight ? c - (size - 7) : c;
+            filled = lr === 0 || lr === 6 || lc === 0 || lc === 6 || (lr >= 2 && lr <= 4 && lc >= 2 && lc <= 4);
+          } else {
+            seed = (seed * 17 + r * 13 + c * 7) % 97;
+            filled = seed % 2 === 0;
+          }
+
+          if (filled) {
+            rects += `<rect x="${c}" y="${r}" width="1" height="1" fill="#404C5E"/>`;
+          }
+        }
+      }
+
+      container.innerHTML = `
+        <svg viewBox="0 0 ${size} ${size}" class="w-full h-full" shape-rendering="crispEdges">
+          <rect width="${size}" height="${size}" fill="#ffffff"/>
+          ${rects}
+        </svg>
+      `;
+    }
+
+    function openQrisPaymentModal(booking) {
+      state.activeQrisBookingCode = booking.code;
+
+      const codeEl = document.getElementById('modal-booking-code');
+      const merchantEl = document.getElementById('modal-qris-merchant');
+      const amountEl = document.getElementById('modal-qris-amount');
+      const custEl = document.getElementById('modal-customer');
+      const courtEl = document.getElementById('modal-court');
+      const dateSlotsEl = document.getElementById('modal-date-slots');
+      const subEl = document.getElementById('modal-subtotal');
+      const feeEl = document.getElementById('modal-admin-fee');
+      const totalEl = document.getElementById('modal-total');
+
+      if (codeEl) codeEl.textContent = booking.code;
+      if (merchantEl) merchantEl.textContent = `${booking.courtName} • PLAYCOURT`;
+      if (amountEl) amountEl.textContent = formatRupiah(booking.total);
+      if (custEl) custEl.textContent = `${booking.customerName} (${booking.customerPhone})`;
+      if (courtEl) courtEl.textContent = booking.courtName;
+      if (dateSlotsEl) dateSlotsEl.textContent = `${booking.date} • ${booking.slots.join(', ')}`;
+      if (subEl) subEl.textContent = formatRupiah(booking.subtotal);
+      if (feeEl) feeEl.textContent = formatRupiah(booking.adminFee);
+      if (totalEl) totalEl.textContent = formatRupiah(booking.total);
+
+      state.lastSummaryText = [
+        `BOOKING PLAYCOURT GUNUNGPATI`,
+        `Kode: ${booking.code}`,
+        `Lapangan: ${booking.courtName}`,
+        `Pemesan: ${booking.customerName} (${booking.customerPhone})`,
+        `Tanggal: ${booking.date}`,
+        `Waktu: ${booking.slots.join(', ')}`,
+        `Subtotal Sewa: ${formatRupiah(booking.subtotal)}`,
+        `Biaya Admin (2,5%): ${formatRupiah(booking.adminFee)}`,
+        `Total QRIS: ${formatRupiah(booking.total)}`
+      ].join('\n');
+
+      renderQrisCodeForBooking(booking);
+
+      const modal = document.getElementById('ticket-modal');
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeTicketModal() {
+      const modal = document.getElementById('ticket-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function copyBookingSummary() {
+      if (!state.lastSummaryText) return;
+      copyTextToClipboard(state.lastSummaryText, 'Rincian booking berhasil disalin.');
+    }
+
+    function confirmQrisPayment() {
+      if (!state.activeQrisBookingCode) return;
+      const booking = state.bookings.find(b => b.code === state.activeQrisBookingCode);
+      if (!booking) return;
+
+      booking.status = 'Lunas (QRIS)';
+      booking.paidAt = new Date().toLocaleString('id-ID');
+      saveBookingsToStorage();
+
+      closeTicketModal();
+      renderTimeSlots();
+      updateBookingBadge();
+      if (state.currentRole === 'owner') renderOwnerPanel();
+      if (state.currentRole === 'admin') renderAdminPanel();
+
+      showToast('Pembayaran QRIS berhasil dikonfirmasi!');
+      openReceiptModal(booking);
+    }
+
+    function openReceiptModal(booking) {
+      if (!booking) return;
+      state.activeReceiptBooking = booking;
+
+      const codeEl = document.getElementById('receipt-code');
+      const paidAtEl = document.getElementById('receipt-paid-at');
+      const courtNameEl = document.getElementById('receipt-court-name');
+      const courtLocEl = document.getElementById('receipt-court-location');
+      const custEl = document.getElementById('receipt-customer');
+      const dateEl = document.getElementById('receipt-date');
+      const slotsEl = document.getElementById('receipt-slots');
+      const subEl = document.getElementById('receipt-subtotal');
+      const feeEl = document.getElementById('receipt-admin-fee');
+      const totalEl = document.getElementById('receipt-total');
+
+      if (codeEl) codeEl.textContent = booking.code;
+      if (paidAtEl) paidAtEl.textContent = `Waktu Bayar: ${booking.paidAt || booking.createdAt || '-'}`;
+      if (courtNameEl) courtNameEl.textContent = booking.courtName;
+      if (courtLocEl) courtLocEl.textContent = booking.courtLocation || '-';
+      if (custEl) custEl.textContent = `${booking.customerName} (${booking.customerPhone})`;
+      if (dateEl) dateEl.textContent = booking.date;
+      if (slotsEl) slotsEl.textContent = (booking.slots || []).join(', ');
+      if (subEl) subEl.textContent = formatRupiah(booking.subtotal);
+      if (feeEl) feeEl.textContent = formatRupiah(booking.adminFee);
+      if (totalEl) totalEl.textContent = formatRupiah(booking.total);
+
+      const modal = document.getElementById('receipt-modal');
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeReceiptModal() {
+      const modal = document.getElementById('receipt-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function openReceiptForBookingCode(code) {
+      const booking = state.bookings.find(b => b.code === code);
+      if (!booking) return;
+      closeHistoryModal();
+      if (booking.status === 'Lunas (QRIS)') {
+        openReceiptModal(booking);
+      } else {
+        openQrisPaymentModal(booking);
+      }
+    }
+
+    function copyReceiptText() {
+      const b = state.activeReceiptBooking;
+      if (!b) return;
+      const text = [
+        `STRUK BUKTI PEMBAYARAN — PLAYCOURT GUNUNGPATI`,
+        `Status: LUNAS (QRIS)`,
+        `No. Referensi: ${b.code}`,
+        `Waktu Bayar: ${b.paidAt || b.createdAt}`,
+        `Lapangan: ${b.courtName}`,
+        `Pemesan: ${b.customerName} (${b.customerPhone})`,
+        `Tanggal Main: ${b.date}`,
+        `Jam / Sesi: ${(b.slots || []).join(', ')}`,
+        `Tarif Sewa: ${formatRupiah(b.subtotal)}`,
+        `Biaya Admin (2,5%): ${formatRupiah(b.adminFee)}`,
+        `Total Dibayar: ${formatRupiah(b.total)}`
+      ].join('\n');
+      copyTextToClipboard(text, 'Struk bukti pembayaran berhasil disalin.');
+    }
+
+    function downloadReceiptImage() {
+      const b = state.activeReceiptBooking;
+      if (!b) return;
+
+      const canvas = document.createElement('canvas');
+      canvas.width = 640;
+      canvas.height = 760;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Header Banner (Shamrock Shores #34704D)
+      ctx.fillStyle = '#34704D';
+      ctx.fillRect(0, 0, canvas.width, 150);
+
+      // Garis Aksen Blue Cadet & Wishful Wisteria
+      ctx.fillStyle = '#0E78B8';
+      ctx.fillRect(0, 150, canvas.width / 2, 8);
+      ctx.fillStyle = '#8C3B43';
+      ctx.fillRect(canvas.width / 2, 150, canvas.width / 2, 8);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 28px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('STRUK BUKTI PEMBAYARAN', 320, 62);
+
+      ctx.font = '600 16px Inter, sans-serif';
+      ctx.fillStyle = '#d6e9de';
+      ctx.fillText('PlayCourt Gunungpati • Semarang (LUNAS)', 320, 96);
+
+      ctx.font = 'bold 20px monospace';
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText(b.code, 320, 130);
+
+      // Rows
+      ctx.textAlign = 'left';
+      const rows = [
+        ['Waktu Bayar', b.paidAt || b.createdAt || '-'],
+        ['Lapangan', b.courtName],
+        ['Pemesan', `${b.customerName} (${b.customerPhone})`],
+        ['Tanggal Main', b.date],
+        ['Jam / Sesi', (b.slots || []).join(', ')],
+        ['Metode Bayar', 'QRIS (Terverifikasi)'],
+        ['Tarif Sewa', formatRupiah(b.subtotal)],
+        ['Biaya Admin (2,5%)', formatRupiah(b.adminFee)]
+      ];
+
+      let y = 210;
+      rows.forEach(([label, val]) => {
+        ctx.fillStyle = '#404C5E';
+        ctx.font = '600 16px Inter, sans-serif';
+        ctx.fillText(label, 44, y);
+
+        ctx.fillStyle = '#1b212b';
+        ctx.font = 'bold 16px Inter, sans-serif';
+        ctx.textAlign = 'right';
+        const displayVal = String(val).length > 34 ? String(val).slice(0, 34) + '...' : String(val);
+        ctx.fillText(displayVal, 596, y);
+        ctx.textAlign = 'left';
+
+        ctx.strokeStyle = '#ccd4df';
+        ctx.beginPath();
+        ctx.moveTo(44, y + 16);
+        ctx.lineTo(596, y + 16);
+        ctx.stroke();
+
+        y += 48;
+      });
+
+      // Total Box
+      ctx.fillStyle = '#eef6f1';
+      ctx.fillRect(44, y + 8, 552, 68);
+      ctx.fillStyle = '#34704D';
+      ctx.font = 'bold 18px Inter, sans-serif';
+      ctx.fillText('TOTAL DIBAYAR', 64, y + 48);
+
+      ctx.textAlign = 'right';
+      ctx.font = '900 24px Inter, sans-serif';
+      ctx.fillText(formatRupiah(b.total), 576, y + 50);
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#64748b';
+      ctx.font = '500 13px Inter, sans-serif';
+      ctx.fillText('Tunjukkan struk ini kepada pengelola lapangan saat tiba di lokasi.', 320, 720);
+
+      const link = document.createElement('a');
+      link.download = `Struk-PlayCourt-${b.code}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      showToast('Gambar struk PNG berhasil diunduh.');
+    }
+
+    function updateBookingBadge() {
+      const badge = document.getElementById('booking-badge');
+      if (!badge) return;
+      const activeCount = state.bookings.filter(b => b.status !== 'Dibatalkan').length;
+      if (activeCount > 0) {
+        badge.textContent = activeCount;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    function openHistoryModal() {
+      const list = document.getElementById('history-list');
+      if (list) {
+        if (state.bookings.length === 0) {
+          list.innerHTML = `<p class="text-sm text-deeplake-500 text-center py-8">Belum ada catatan booking di perangkat ini.</p>`;
+        } else {
+          list.innerHTML = state.bookings.map(b => {
+            const isPaid = b.status === 'Lunas (QRIS)';
+            const isCanceled = b.status === 'Dibatalkan';
+            const badgeClass = isPaid
+              ? 'bg-brand-500/15 text-brand-700 dark:text-brand-300'
+              : (isCanceled ? 'bg-wisteria-600/15 text-wisteria-600' : 'bg-cadet-500/15 text-cadet-700 dark:text-cadet-300');
+
+            return `
+              <div class="p-4 rounded-2xl bg-deeplake-50 dark:bg-deeplake-800 border border-deeplake-200 dark:border-deeplake-700 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-mono text-xs font-black text-brand-500 dark:text-brand-300">${b.code}</span>
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${badgeClass}">${b.status}</span>
+                </div>
+                <div class="text-sm font-extrabold text-deeplake-900 dark:text-white">${b.courtName}</div>
+                <div class="text-xs text-deeplake-600 dark:text-deeplake-200">
+                  ${b.date} • <strong>${(b.slots || []).join(', ')}</strong>
+                </div>
+                <div class="flex items-center justify-between pt-2 border-t border-deeplake-200 dark:border-deeplake-700">
+                  <span class="text-xs font-extrabold text-deeplake-900 dark:text-white">${formatRupiah(b.total)}</span>
+                  ${!isCanceled ? `
+                    <button type="button" onclick="openReceiptForBookingCode('${b.code}')" class="px-3 py-1 rounded-lg ${isPaid ? 'bg-brand-500 hover:bg-brand-600' : 'bg-cadet-500 hover:bg-cadet-600'} text-white text-xs font-bold">
+                      ${isPaid ? 'Lihat Struk' : 'Bayar QRIS'}
+                    </button>
+                  ` : ''}
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+      }
+      const modal = document.getElementById('history-modal');
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeHistoryModal() {
+      const modal = document.getElementById('history-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    // ==================== ROLE LOGIN (ADMIN WEB & 11 PEMILIK LAPANGAN TERISOLASI) ====================
+    function handleLogoSecretTap(event) {
+      state.logoTapCount += 1;
+      clearTimeout(state.logoTapTimer);
+      if (state.logoTapCount >= 5) {
+        event.preventDefault();
+        state.logoTapCount = 0;
+        openRoleModal();
+        return;
+      }
+      state.logoTapTimer = setTimeout(() => {
+        state.logoTapCount = 0;
+      }, 1500);
+    }
+
+    function openRoleModal() {
+      const input = document.getElementById('unified-pin-input');
+      const switchBtn = document.getElementById('switch-to-customer-btn');
+      if (input) input.value = '';
+      if (switchBtn) {
+        if (state.currentRole !== 'customer') switchBtn.classList.remove('hidden');
+        else switchBtn.classList.add('hidden');
+      }
+      const modal = document.getElementById('role-modal');
+      if (modal) modal.classList.remove('hidden');
+      if (input) setTimeout(() => input.focus(), 80);
+    }
+
+    function closeRoleModal() {
+      const modal = document.getElementById('role-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function submitUnifiedPinLogin(event) {
+      event.preventDefault();
+      const input = document.getElementById('unified-pin-input');
+      const enteredPin = input ? input.value.trim() : '';
+      if (!enteredPin) return;
+
+      if (enteredPin === ADMIN_PIN) {
+        applyActiveRole('admin', null);
+        closeRoleModal();
+        showToast('Berhasil masuk sebagai User Admin Web.');
+        const adminSec = document.getElementById('admin-panel-section');
+        if (adminSec) adminSec.scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
+
+      const matchedCourtId = Object.keys(state.ownerPins).find(cId => state.ownerPins[cId] === enteredPin);
+      if (matchedCourtId) {
+        const court = COURTS_DATA.find(c => c.id === matchedCourtId);
+        applyActiveRole('owner', matchedCourtId);
+        closeRoleModal();
+        showToast(`Berhasil masuk sebagai Pemilik ${court ? court.name : 'Lapangan'}.`);
+        const ownerSec = document.getElementById('owner-panel-section');
+        if (ownerSec) ownerSec.scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
+
+      showToast('Password / PIN pengelola tidak valid.', 'error');
+    }
+
+    function logoutSpecialRole() {
+      applyActiveRole('customer', null);
+      showToast('Kembali ke mode Pelanggan.');
+    }
+
+    function applyActiveRole(role, ownerCourtId = null) {
+      state.currentRole = role;
+      state.loggedInOwnerCourtId = role === 'owner' ? ownerCourtId : null;
+      state.isAdmin = role === 'admin';
+
+      const heroBtn = document.getElementById('hero-photo-btn');
+      const dotEl = document.getElementById('role-indicator-dot');
+      const labelEl = document.getElementById('role-indicator-label');
+      const mobileRoleEl = document.getElementById('mobile-role-label');
+
+      const navOwnerLink = document.getElementById('nav-owner-panel-link');
+      const navAdminLink = document.getElementById('nav-admin-panel-link');
+      const mobileOwnerLink = document.getElementById('mobile-owner-panel-link');
+      const mobileAdminLink = document.getElementById('mobile-admin-panel-link');
+
+      const ownerSection = document.getElementById('owner-panel-section');
+      const adminSection = document.getElementById('admin-panel-section');
+
+      const floatingBar = document.getElementById('role-floating-bar');
+      const floatingText = document.getElementById('role-floating-text');
+      const floatingOwnerBtn = document.getElementById('floating-owner-panel-btn');
+      const floatingAdminBtn = document.getElementById('floating-admin-panel-btn');
+
+      // Reset default visibility
+      if (heroBtn) {
+        heroBtn.classList.add('hidden');
+        heroBtn.classList.remove('inline-flex');
+      }
+      if (navOwnerLink) navOwnerLink.classList.add('hidden');
+      if (navAdminLink) navAdminLink.classList.add('hidden');
+      if (mobileOwnerLink) mobileOwnerLink.classList.add('hidden');
+      if (mobileAdminLink) mobileAdminLink.classList.add('hidden');
+      if (ownerSection) ownerSection.classList.add('hidden');
+      if (adminSection) adminSection.classList.add('hidden');
+      if (floatingBar) floatingBar.classList.add('hidden');
+      if (floatingOwnerBtn) floatingOwnerBtn.classList.add('hidden');
+      if (floatingAdminBtn) floatingAdminBtn.classList.add('hidden');
+
+      if (role === 'owner' && ownerCourtId) {
+        const court = COURTS_DATA.find(c => c.id === ownerCourtId);
+        const courtName = court ? court.name : 'Lapangan';
+
+        if (dotEl) dotEl.className = 'w-2 h-2 rounded-full bg-brand-500 animate-pulse';
+        if (labelEl) labelEl.textContent = `Pemilik: ${courtName}`;
+        if (mobileRoleEl) mobileRoleEl.textContent = `Pemilik: ${courtName}`;
+
+        if (navOwnerLink) navOwnerLink.classList.remove('hidden');
+        if (mobileOwnerLink) mobileOwnerLink.classList.remove('hidden');
+        if (ownerSection) ownerSection.classList.remove('hidden');
+
+        if (floatingBar) floatingBar.classList.remove('hidden');
+        if (floatingText) floatingText.textContent = `Pemilik: ${courtName}`;
+        if (floatingOwnerBtn) floatingOwnerBtn.classList.remove('hidden');
+
+        renderOwnerPanel();
+      } else if (role === 'admin') {
+        if (heroBtn) {
+          heroBtn.classList.remove('hidden');
+          heroBtn.classList.add('inline-flex');
+        }
+        if (dotEl) dotEl.className = 'w-2 h-2 rounded-full bg-wisteria-600 animate-pulse';
+        if (labelEl) labelEl.textContent = 'Admin Web';
+        if (mobileRoleEl) mobileRoleEl.textContent = 'Admin Web';
+
+        if (navAdminLink) navAdminLink.classList.remove('hidden');
+        if (mobileAdminLink) mobileAdminLink.classList.remove('hidden');
+        if (adminSection) adminSection.classList.remove('hidden');
+
+        if (floatingBar) floatingBar.classList.remove('hidden');
+        if (floatingText) floatingText.textContent = 'User Admin Web';
+        if (floatingAdminBtn) floatingAdminBtn.classList.remove('hidden');
+
+        renderAdminPanel();
+      } else {
+        if (dotEl) dotEl.className = 'w-2 h-2 rounded-full bg-cadet-500';
+        if (labelEl) labelEl.textContent = 'Login Pengelola';
+        if (mobileRoleEl) mobileRoleEl.textContent = 'Pelanggan';
+      }
+
+      renderCourts();
+    }
+
+    // ==================== PANEL PEMILIK LAPANGAN (TERISOLASI PER LAPANGAN) ====================
+    function renderOwnerPanel() {
+      if (state.currentRole !== 'owner' || !state.loggedInOwnerCourtId) return;
+      const court = COURTS_DATA.find(c => c.id === state.loggedInOwnerCourtId);
+      if (!court) return;
+
+      const titleEl = document.getElementById('owner-panel-title');
+      const lockedDisplayEl = document.getElementById('owner-locked-court-display');
+      const dateInput = document.getElementById('owner-date-filter');
+      const filterDate = (dateInput && dateInput.value) ? dateInput.value : state.selectedDate;
+
+      if (titleEl) titleEl.textContent = `Panel Kelola: ${court.name}`;
+      if (lockedDisplayEl) lockedDisplayEl.textContent = `${court.name} (${court.category}) — ${court.location}`;
+
+      // Filter bookings ONLY for this owner's court
+      const courtBookings = state.bookings.filter(b => b.courtId === court.id);
+
+      // Pemasukan Sewa Lapangan (100% hak pemilik, di luar admin web 2,5%)
+      const paidOrders = courtBookings.filter(b => b.status === 'Lunas (QRIS)');
+      const pendingOrders = courtBookings.filter(b => b.status === 'Menunggu Pembayaran QRIS');
+      const paidDateOrders = paidOrders.filter(b => b.date === filterDate);
+
+      const totalPaidIncome = paidOrders.reduce((sum, b) => sum + Number(b.subtotal || 0), 0);
+      const totalPendingIncome = pendingOrders.reduce((sum, b) => sum + Number(b.subtotal || 0), 0);
+      const filteredDateIncome = paidDateOrders.reduce((sum, b) => sum + Number(b.subtotal || 0), 0);
+
+      const paidIncomeEl = document.getElementById('owner-total-paid-income');
+      const paidCountEl = document.getElementById('owner-paid-orders-count');
+      const pendingIncomeEl = document.getElementById('owner-total-pending-income');
+      const dateIncomeEl = document.getElementById('owner-filtered-date-income');
+      const dateLabelEl = document.getElementById('owner-filtered-date-label');
+
+      if (paidIncomeEl) paidIncomeEl.textContent = formatRupiah(totalPaidIncome);
+      if (paidCountEl) paidCountEl.textContent = `${paidOrders.length} transaksi lunas (100% hak sewa lapangan)`;
+      if (pendingIncomeEl) pendingIncomeEl.textContent = formatRupiah(totalPendingIncome);
+      if (dateIncomeEl) dateIncomeEl.textContent = formatRupiah(filteredDateIncome);
+      if (dateLabelEl) dateLabelEl.textContent = `Tanggal ${filterDate} (Lunas)`;
+
+      renderOwnerQrisStatusBox();
+
+      // Slot Monitor for filterDate
+      const schedTitleEl = document.getElementById('owner-schedule-title');
+      const slotsMonitorEl = document.getElementById('owner-slots-monitor');
+      if (schedTitleEl) schedTitleEl.textContent = `Status Slot Jadwal (${filterDate})`;
+
+      const slotsList = court.pricingType === 'flat_session' ? SESSION_SLOTS : HOURLY_SLOTS;
+      const bookedMap = getBookedSlotsMap(court.id, filterDate);
+
+      if (slotsMonitorEl) {
+        slotsMonitorEl.innerHTML = slotsList.map(slot => {
+          const b = bookedMap[slot];
+          if (b) {
+            return `
+              <button type="button" onclick="openEditOrderModal('${b.code}')" class="p-2 rounded-xl bg-brand-500 hover:bg-brand-600 text-white text-left transition-colors shadow-sm">
+                <span class="block text-xs font-extrabold">${slot}</span>
+                <span class="block text-[10px] truncate">${b.customerName}</span>
+              </button>
+            `;
+          }
+          return `
+            <button type="button" onclick="openManualOrderModal('${slot}')" class="p-2 rounded-xl bg-deeplake-50 hover:bg-deeplake-100 dark:bg-deeplake-800 dark:hover:bg-deeplake-700 text-deeplake-700 dark:text-deeplake-200 text-left transition-colors border border-deeplake-200 dark:border-deeplake-700">
+              <span class="block text-xs font-bold">${slot}</span>
+              <span class="block text-[10px] text-deeplake-400">Kosong</span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      // Orders List for this court
+      const headingEl = document.getElementById('owner-orders-heading');
+      const countEl = document.getElementById('owner-orders-count');
+      const listEl = document.getElementById('owner-orders-list');
+
+      if (headingEl) headingEl.textContent = `Daftar Pesanan Masuk — ${court.name}`;
+      if (countEl) countEl.textContent = `${courtBookings.length} Pesanan`;
+
+      if (listEl) {
+        if (courtBookings.length === 0) {
+          listEl.innerHTML = `<div class="p-8 text-center text-xs sm:text-sm text-deeplake-500">Belum ada pesanan masuk untuk ${court.name}.</div>`;
+        } else {
+          listEl.innerHTML = courtBookings.map(b => {
+            const isPaid = b.status === 'Lunas (QRIS)';
+            const isCanceled = b.status === 'Dibatalkan';
+            const badgeClass = isPaid
+              ? 'bg-brand-500/15 text-brand-700 dark:text-brand-300'
+              : (isCanceled ? 'bg-wisteria-600/15 text-wisteria-600' : 'bg-cadet-500/15 text-cadet-700 dark:text-cadet-300');
+
+            return `
+              <div class="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="space-y-1">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="font-mono text-xs font-black text-brand-500 dark:text-brand-300">${b.code}</span>
+                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${badgeClass}">${b.status}</span>
+                  </div>
+                  <div class="text-sm font-extrabold text-deeplake-900 dark:text-white">${b.customerName} (${b.customerPhone || '-'})</div>
+                  <div class="text-xs text-deeplake-600 dark:text-deeplake-200">
+                    Tanggal: <strong>${b.date}</strong> • Jam: <strong class="text-brand-500 dark:text-brand-300">${(b.slots || []).join(', ')}</strong>
+                  </div>
+                  ${b.notes ? `<div class="text-[11px] text-deeplake-500">Catatan: ${b.notes}</div>` : ''}
+                </div>
+
+                <div class="flex sm:flex-col items-center sm:items-end justify-between gap-2">
+                  <div class="text-right">
+                    <span class="text-[11px] text-deeplake-400 block">Hak Sewa Lapangan</span>
+                    <span class="text-sm font-black text-brand-500 dark:text-brand-300">${formatRupiah(b.subtotal)}</span>
+                  </div>
+                  <button type="button" onclick="openEditOrderModal('${b.code}')" class="px-3.5 py-1.5 rounded-xl bg-deeplake-600 hover:bg-brand-500 text-white text-xs font-bold transition-colors">
+                    Edit Pesanan
+                  </button>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+      }
+    }
+
+    function renderOwnerQrisStatusBox() {
+      const box = document.getElementById('owner-qris-status-box');
+      if (!box || !state.loggedInOwnerCourtId) return;
+
+      const court = COURTS_DATA.find(c => c.id === state.loggedInOwnerCourtId);
+      const customBarcode = state.courtQrisBarcodes[state.loggedInOwnerCourtId];
+
+      box.innerHTML = `
+        <div class="flex items-center gap-3.5">
+          <div class="w-12 h-12 rounded-2xl ${customBarcode ? 'bg-brand-500/15 text-brand-600' : 'bg-cadet-500/15 text-cadet-600'} flex items-center justify-center shrink-0 font-black text-xs">
+            QRIS
+          </div>
+          <div>
+            <h4 class="text-sm font-extrabold text-deeplake-900 dark:text-white">
+              ${customBarcode ? `Barcode QRIS ${court.name} Aktif` : `Barcode QRIS ${court.name} Belum Diatur`}
+            </h4>
+            <p class="text-xs text-deeplake-500 dark:text-deeplake-300">
+              ${customBarcode
+                ? 'Pelanggan yang memesan lapangan Anda akan langsung memindai barcode QRIS milik Anda.'
+                : 'Unggah barcode QRIS milik lapangan Anda agar pembayaran pelanggan masuk langsung ke rekening Anda.'}
+            </p>
+          </div>
+        </div>
+        <button type="button" onclick="openOwnerQrisModal()" class="px-4 py-2 rounded-xl bg-cadet-500 hover:bg-cadet-600 text-white text-xs font-bold shrink-0">
+          ${customBarcode ? 'Ganti Barcode QRIS' : 'Unggah Barcode QRIS'}
+        </button>
+      `;
+    }
+
+    function openOwnerCourtPhotoModal() {
+      if (state.currentRole !== 'owner' || !state.loggedInOwnerCourtId) return;
+      openPhotoModal(state.loggedInOwnerCourtId);
+    }
+
+    // ==================== MODAL EDIT / TAMBAH PESANAN PEMILIK LAPANGAN ====================
+    function openManualOrderModal(preselectedSlot = null) {
+      if (state.currentRole !== 'owner' || !state.loggedInOwnerCourtId) return;
+      state.editingOrderCode = null;
+      state.editOrderSlots = preselectedSlot ? [preselectedSlot] : [];
+
+      const court = COURTS_DATA.find(c => c.id === state.loggedInOwnerCourtId);
+      const titleEl = document.getElementById('edit-order-modal-title');
+      const courtSelect = document.getElementById('edit-order-court');
+      const dateInput = document.getElementById('edit-order-date');
+      const nameInput = document.getElementById('edit-order-name');
+      const phoneInput = document.getElementById('edit-order-phone');
+      const statusSelect = document.getElementById('edit-order-status');
+      const notesInput = document.getElementById('edit-order-notes');
+      const ownerDateFilter = document.getElementById('owner-date-filter');
+
+      if (titleEl) titleEl.textContent = `Tambah Pesanan Baru — ${court.name}`;
+      if (courtSelect) {
+        courtSelect.innerHTML = `<option value="${court.id}">${court.name}</option>`;
+        courtSelect.value = court.id;
+      }
+      if (dateInput) dateInput.value = (ownerDateFilter && ownerDateFilter.value) ? ownerDateFilter.value : state.selectedDate;
+      if (nameInput) nameInput.value = '';
+      if (phoneInput) phoneInput.value = '';
+      if (statusSelect) statusSelect.value = 'Lunas (QRIS)';
+      if (notesInput) notesInput.value = '';
+
+      renderEditOrderSlots();
+      const modal = document.getElementById('edit-order-modal');
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function openEditOrderModal(code) {
+      if (state.currentRole !== 'owner' || !state.loggedInOwnerCourtId) return;
+      const booking = state.bookings.find(b => b.code === code && b.courtId === state.loggedInOwnerCourtId);
+      if (!booking) return;
+
+      state.editingOrderCode = booking.code;
+      state.editOrderSlots = [...(booking.slots || [])];
+
+      const court = COURTS_DATA.find(c => c.id === state.loggedInOwnerCourtId);
+      const titleEl = document.getElementById('edit-order-modal-title');
+      const courtSelect = document.getElementById('edit-order-court');
+      const dateInput = document.getElementById('edit-order-date');
+      const nameInput = document.getElementById('edit-order-name');
+      const phoneInput = document.getElementById('edit-order-phone');
+      const statusSelect = document.getElementById('edit-order-status');
+      const notesInput = document.getElementById('edit-order-notes');
+
+      if (titleEl) titleEl.textContent = `Edit Pesanan ${booking.code}`;
+      if (courtSelect) {
+        courtSelect.innerHTML = `<option value="${court.id}">${court.name}</option>`;
+        courtSelect.value = court.id;
+      }
+      if (dateInput) dateInput.value = booking.date;
+      if (nameInput) nameInput.value = booking.customerName;
+      if (phoneInput) phoneInput.value = booking.customerPhone || '';
+      if (statusSelect) statusSelect.value = booking.status;
+      if (notesInput) notesInput.value = booking.notes || '';
+
+      renderEditOrderSlots();
+      const modal = document.getElementById('edit-order-modal');
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeEditOrderModal() {
+      const modal = document.getElementById('edit-order-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function renderEditOrderSlots() {
+      const grid = document.getElementById('edit-order-slots-grid');
+      const countEl = document.getElementById('edit-order-selected-count');
+      const dateInput = document.getElementById('edit-order-date');
+      if (!grid || !state.loggedInOwnerCourtId) return;
+
+      const court = COURTS_DATA.find(c => c.id === state.loggedInOwnerCourtId);
+      const dateVal = dateInput ? dateInput.value : state.selectedDate;
+      const slotsList = court.pricingType === 'flat_session' ? SESSION_SLOTS : HOURLY_SLOTS;
+      const bookedMap = getBookedSlotsMap(court.id, dateVal, state.editingOrderCode);
+
+      if (countEl) countEl.textContent = `${state.editOrderSlots.length} dipilih`;
+
+      grid.innerHTML = slotsList.map(slot => {
+        const otherOrder = bookedMap[slot];
+        const isSelected = state.editOrderSlots.includes(slot);
+
+        if (otherOrder) {
+          return `
+            <button type="button" disabled class="p-2 rounded-xl bg-deeplake-200 dark:bg-deeplake-700 text-deeplake-400 text-left text-xs cursor-not-allowed">
+              <span class="font-bold block">${slot}</span>
+              <span class="text-[10px] truncate block">${otherOrder.customerName}</span>
+            </button>
+          `;
+        }
+
+        if (isSelected) {
+          return `
+            <button type="button" onclick="toggleEditOrderSlot('${slot}')" class="p-2 rounded-xl bg-brand-500 text-white text-left text-xs font-bold shadow-sm">
+              <span class="block">${slot}</span>
+              <span class="text-[10px] text-brand-100 block">✓ Terpilih</span>
+            </button>
+          `;
+        }
+
+        return `
+          <button type="button" onclick="toggleEditOrderSlot('${slot}')" class="p-2 rounded-xl bg-white dark:bg-deeplake-900 border border-deeplake-200 dark:border-deeplake-700 text-deeplake-700 dark:text-deeplake-200 text-left text-xs hover:border-brand-500">
+            <span class="font-bold block">${slot}</span>
+            <span class="text-[10px] text-deeplake-400 block">Kosong</span>
+          </button>
+        `;
+      }).join('');
+
+      updateEditOrderTotal();
+    }
+
+    function toggleEditOrderSlot(slot) {
+      const idx = state.editOrderSlots.indexOf(slot);
+      if (idx >= 0) state.editOrderSlots.splice(idx, 1);
+      else state.editOrderSlots.push(slot);
+      renderEditOrderSlots();
+    }
+
+    function updateEditOrderTotal() {
+      const totalEl = document.getElementById('edit-order-total-display');
+      const dateInput = document.getElementById('edit-order-date');
+      if (!totalEl || !state.loggedInOwnerCourtId) return;
+
+      const court = COURTS_DATA.find(c => c.id === state.loggedInOwnerCourtId);
+      const dateVal = dateInput ? dateInput.value : state.selectedDate;
+      const { total } = calculatePaymentBreakdown(court, state.editOrderSlots, dateVal);
+      totalEl.textContent = formatRupiah(total);
+    }
+
+    function saveEditedOrder(event) {
+      event.preventDefault();
+      if (state.currentRole !== 'owner' || !state.loggedInOwnerCourtId) return;
+
+      if (state.editOrderSlots.length === 0) {
+        showToast('Pilih minimal 1 jam / sesi untuk pesanan ini.', 'error');
+        return;
+      }
+
+      const court = COURTS_DATA.find(c => c.id === state.loggedInOwnerCourtId);
+      const dateInput = document.getElementById('edit-order-date');
+      const nameInput = document.getElementById('edit-order-name');
+      const phoneInput = document.getElementById('edit-order-phone');
+      const statusSelect = document.getElementById('edit-order-status');
+      const notesInput = document.getElementById('edit-order-notes');
+
+      const dateVal = dateInput ? dateInput.value : state.selectedDate;
+      const customerName = nameInput ? nameInput.value.trim() : '';
+      const customerPhone = phoneInput ? phoneInput.value.trim() : '-';
+      const statusVal = statusSelect ? statusSelect.value : 'Lunas (QRIS)';
+      const notesVal = notesInput ? notesInput.value.trim() : '';
+
+      const sortedSlots = [...state.editOrderSlots].sort();
+      const { subtotal, adminFee, total } = calculatePaymentBreakdown(court, sortedSlots, dateVal);
+
+      if (state.editingOrderCode) {
+        const existing = state.bookings.find(b => b.code === state.editingOrderCode && b.courtId === court.id);
+        if (existing) {
+          existing.date = dateVal;
+          existing.customerName = customerName;
+          existing.customerPhone = customerPhone;
+          existing.slots = sortedSlots;
+          existing.status = statusVal;
+          existing.notes = notesVal;
+          existing.subtotal = subtotal;
+          existing.adminFee = adminFee;
+          existing.total = total;
+          if (statusVal === 'Lunas (QRIS)' && !existing.paidAt) {
+            existing.paidAt = new Date().toLocaleString('id-ID');
+          }
+        }
+        showToast(`Pesanan ${state.editingOrderCode} berhasil diperbarui.`);
+      } else {
+        const newCode = `PC-GP-${Math.floor(1000 + Math.random() * 9000)}`;
+        state.bookings.unshift({
+          code: newCode,
+          courtId: court.id,
+          courtName: court.name,
+          courtCategory: court.category,
+          courtLocation: court.location,
+          courtPhone: court.phone,
+          customerName,
+          customerPhone,
+          notes: notesVal,
+          date: dateVal,
+          slots: sortedSlots,
+          subtotal,
+          adminFee,
+          total,
+          status: statusVal,
+          createdAt: new Date().toLocaleString('id-ID'),
+          paidAt: statusVal === 'Lunas (QRIS)' ? new Date().toLocaleString('id-ID') : null
+        });
+        showToast(`Pesanan baru ${newCode} berhasil ditambahkan.`);
+      }
+
+      saveBookingsToStorage();
+      closeEditOrderModal();
+      renderOwnerPanel();
+      renderTimeSlots();
+      updateBookingBadge();
+    }
+
+    // ==================== MODAL BARCODE QRIS MILIK PEMILIK LAPANGAN ====================
+    function openOwnerQrisModal() {
+      if (state.currentRole !== 'owner' || !state.loggedInOwnerCourtId) return;
+      const court = COURTS_DATA.find(c => c.id === state.loggedInOwnerCourtId);
+      state.editingQrisCourtId = court.id;
+
+      const existingBarcode = state.courtQrisBarcodes[court.id] || '';
+      state.pendingQrisDataUrl = existingBarcode;
+
+      const courtNameEl = document.getElementById('qris-modal-court-name');
+      const urlInput = document.getElementById('qris-modal-url-input');
+      const fileInput = document.getElementById('qris-modal-file-input');
+
+      if (courtNameEl) courtNameEl.textContent = `${court.name} (${court.category})`;
+      if (urlInput) urlInput.value = existingBarcode.startsWith('data:') ? '' : existingBarcode;
+      if (fileInput) fileInput.value = '';
+
+      updateQrisModalPreview(existingBarcode);
+      const modal = document.getElementById('owner-qris-modal');
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeOwnerQrisModal() {
+      const modal = document.getElementById('owner-qris-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function updateQrisModalPreview(src) {
+      const previewBox = document.getElementById('qris-modal-preview-box');
+      const statusLabel = document.getElementById('qris-modal-status-label');
+      if (!previewBox) return;
+
+      if (src) {
+        if (statusLabel) {
+          statusLabel.textContent = 'Barcode QRIS Kustom Siap';
+          statusLabel.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-brand-100 text-brand-700 mb-2';
+        }
+        previewBox.innerHTML = `<img src="${src}" alt="Pratinjau Barcode QRIS" class="w-full h-full object-contain" />`;
+      } else {
+        if (statusLabel) {
+          statusLabel.textContent = 'Belum ada barcode kustom';
+          statusLabel.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-deeplake-100 text-deeplake-600 mb-2';
+        }
+        previewBox.innerHTML = `<span class="text-xs text-deeplake-400 px-3">Unggah gambar barcode QRIS milik Anda</span>`;
+      }
+    }
+
+    function handleOwnerQrisFileUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        state.pendingQrisDataUrl = e.target.result;
+        updateQrisModalPreview(e.target.result);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleOwnerQrisUrlInput(val) {
+      const trimmed = val.trim();
+      state.pendingQrisDataUrl = trimmed;
+      updateQrisModalPreview(trimmed);
+    }
+
+    function saveOwnerQrisBarcode() {
+      if (!state.editingQrisCourtId) return;
+      if (!state.pendingQrisDataUrl) {
+        showToast('Pilih gambar atau masukkan link barcode QRIS terlebih dahulu.', 'error');
+        return;
+      }
+      state.courtQrisBarcodes[state.editingQrisCourtId] = state.pendingQrisDataUrl;
+      saveCourtQrisToStorage();
+      renderOwnerQrisStatusBox();
+      closeOwnerQrisModal();
+      showToast('Barcode QRIS lapangan berhasil disimpan!');
+    }
+
+    function resetOwnerQrisBarcode() {
+      if (!state.editingQrisCourtId) return;
+      delete state.courtQrisBarcodes[state.editingQrisCourtId];
+      state.pendingQrisDataUrl = '';
+      saveCourtQrisToStorage();
+      renderOwnerQrisStatusBox();
+      closeOwnerQrisModal();
+      showToast('Barcode QRIS kustom dihapus.');
+    }
+
+    // ==================== MODAL UBAH PASSWORD PEMILIK LAPANGAN ====================
+    function openOwnerPasswordModal() {
+      if (state.currentRole !== 'owner' || !state.loggedInOwnerCourtId) return;
+      const cur = document.getElementById('owner-current-pw');
+      const nw = document.getElementById('owner-new-pw');
+      const cf = document.getElementById('owner-confirm-pw');
+      if (cur) cur.value = '';
+      if (nw) nw.value = '';
+      if (cf) cf.value = '';
+
+      const modal = document.getElementById('owner-password-modal');
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeOwnerPasswordModal() {
+      const modal = document.getElementById('owner-password-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function submitChangeOwnerPassword(event) {
+      event.preventDefault();
+      if (state.currentRole !== 'owner' || !state.loggedInOwnerCourtId) return;
+
+      const cur = document.getElementById('owner-current-pw').value.trim();
+      const nw = document.getElementById('owner-new-pw').value.trim();
+      const cf = document.getElementById('owner-confirm-pw').value.trim();
+
+      const actualCurrentPin = state.ownerPins[state.loggedInOwnerCourtId];
+      if (cur !== actualCurrentPin) {
+        showToast('Password saat ini tidak sesuai.', 'error');
+        return;
+      }
+      if (nw.length < 4) {
+        showToast('Password baru minimal 4 karakter.', 'error');
+        return;
+      }
+      if (nw !== cf) {
+        showToast('Konfirmasi password baru tidak cocok.', 'error');
+        return;
+      }
+      if (nw === ADMIN_PIN || Object.entries(state.ownerPins).some(([id, pin]) => id !== state.loggedInOwnerCourtId && pin === nw)) {
+        showToast('Password sudah digunakan akun lain, silakan pilih kombinasi berbeda.', 'error');
+        return;
+      }
+
+      state.ownerPins[state.loggedInOwnerCourtId] = nw;
+      saveOwnerPinsToStorage();
+      closeOwnerPasswordModal();
+      showToast('Password Pemilik Lapangan berhasil diubah.');
+    }
+
+    // ==================== PANEL USER ADMIN WEB (BIAYA ADMIN 2,5%) ====================
+    function renderAdminPanel() {
+      if (state.currentRole !== 'admin') return;
+
+      const activeBookings = state.bookings.filter(b => b.status !== 'Dibatalkan');
+      const paidBookings = activeBookings.filter(b => b.status === 'Lunas (QRIS)');
+      const pendingBookings = activeBookings.filter(b => b.status === 'Menunggu Pembayaran QRIS');
+
+      const paidAdminFee = paidBookings.reduce((sum, b) => sum + Number(b.adminFee || 0), 0);
+      const pendingAdminFee = pendingBookings.reduce((sum, b) => sum + Number(b.adminFee || 0), 0);
+      const ownerSubtotalTotal = paidBookings.reduce((sum, b) => sum + Number(b.subtotal || 0), 0);
+
+      const paidFeeEl = document.getElementById('admin-total-paid-fee');
+      const pendingFeeEl = document.getElementById('admin-total-pending-fee');
+      const ownerSubEl = document.getElementById('admin-owner-subtotal-total');
+      const txCountEl = document.getElementById('admin-tx-count');
+      const listEl = document.getElementById('admin-income-list');
+
+      if (paidFeeEl) paidFeeEl.textContent = formatRupiah(paidAdminFee);
+      if (pendingFeeEl) pendingFeeEl.textContent = formatRupiah(pendingAdminFee);
+      if (ownerSubEl) ownerSubEl.textContent = formatRupiah(ownerSubtotalTotal);
+      if (txCountEl) txCountEl.textContent = `${activeBookings.length} Transaksi`;
+
+      if (listEl) {
+        if (activeBookings.length === 0) {
+          listEl.innerHTML = `<div class="p-8 text-center text-xs sm:text-sm text-deeplake-500">Belum ada transaksi pelanggan yang tercatat.</div>`;
+        } else {
+          listEl.innerHTML = activeBookings.map(b => {
+            const isPaid = b.status === 'Lunas (QRIS)';
+            return `
+              <div class="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="space-y-1">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="font-mono text-xs font-black text-brand-500 dark:text-brand-300">${b.code}</span>
+                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${isPaid ? 'bg-brand-500/15 text-brand-700 dark:text-brand-300' : 'bg-cadet-500/15 text-cadet-700 dark:text-cadet-300'}">${b.status}</span>
+                  </div>
+                  <div class="text-sm font-extrabold text-deeplake-900 dark:text-white">${b.courtName} — ${b.customerName}</div>
+                  <div class="text-xs text-deeplake-500 dark:text-deeplake-300">${b.date} • ${(b.slots || []).join(', ')} • Sewa Pemilik: ${formatRupiah(b.subtotal)}</div>
+                </div>
+                <div class="text-left sm:text-right">
+                  <span class="text-[11px] text-deeplake-400 block">Biaya Admin Web (2,5%)</span>
+                  <span class="text-base font-black text-wisteria-600 dark:text-wisteria-300">+${formatRupiah(b.adminFee)}</span>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+      }
+    }
+
+    // ==================== MODAL GANTI FOTO (ADMIN WEB & PEMILIK LAPANGAN) ====================
+    function openPhotoModal(targetId) {
+      const isAllowedAdmin = state.currentRole === 'admin';
+      const isAllowedOwner = state.currentRole === 'owner' && targetId === state.loggedInOwnerCourtId;
+
+      if (!isAllowedAdmin && !isAllowedOwner) {
+        showToast('Anda hanya dapat mengubah foto lapangan milik Anda sendiri.', 'error');
+        return;
+      }
+      state.editingPhotoTarget = targetId;
+
+      const roleLabelEl = document.getElementById('photo-modal-role-label');
+      const titleEl = document.getElementById('photo-modal-title');
+      const previewImg = document.getElementById('photo-preview-img');
+      const urlInput = document.getElementById('photo-url-input');
+      const fileInput = document.getElementById('photo-file-input');
+
+      if (roleLabelEl) {
+        roleLabelEl.textContent = isAllowedAdmin
+          ? 'Pengaturan Foto (User Admin Web)'
+          : 'Pengaturan Foto (Pemilik Lapangan)';
+      }
+
+      let currentSrc = '';
+      if (targetId === 'hero') {
+        if (titleEl) titleEl.textContent = 'Ganti Foto Banner Utama';
+        currentSrc = state.customPhotos['hero'] || DEFAULT_HERO_IMAGE;
+      } else {
+        const court = COURTS_DATA.find(c => c.id === targetId) || COURTS_DATA[0];
+        if (titleEl) titleEl.textContent = `Ganti Foto: ${court.name}`;
+        currentSrc = getCourtImage(court);
+      }
+
+      state.pendingPhotoDataUrl = currentSrc;
+      if (previewImg) previewImg.src = currentSrc;
+      if (urlInput) urlInput.value = currentSrc.startsWith('data:') ? '' : currentSrc;
+      if (fileInput) fileInput.value = '';
+
+      const modal = document.getElementById('photo-modal');
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closePhotoModal() {
+      const modal = document.getElementById('photo-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function handlePhotoFileUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const img = new Image();
+        img.onload = function () {
+          const canvas = document.createElement('canvas');
+          const maxWidth = 900;
+          const scale = img.width > maxWidth ? maxWidth / img.width : 1;
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+          const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.82);
+          state.pendingPhotoDataUrl = compressedDataUrl;
+          const previewImg = document.getElementById('photo-preview-img');
+          if (previewImg) previewImg.src = compressedDataUrl;
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handlePhotoUrlInput(val) {
+      const trimmed = val.trim();
+      if (!trimmed) return;
+      state.pendingPhotoDataUrl = trimmed;
+      const previewImg = document.getElementById('photo-preview-img');
+      if (previewImg) previewImg.src = trimmed;
+    }
+
+    function saveCustomPhoto() {
+      if (!state.editingPhotoTarget || !state.pendingPhotoDataUrl) return;
+      state.customPhotos[state.editingPhotoTarget] = state.pendingPhotoDataUrl;
+      savePhotosToStorage();
+      applyHeroPhoto();
+      renderCourts();
+      closePhotoModal();
+      showToast('Foto lapangan berhasil disimpan!');
+    }
+
+    function resetCustomPhoto() {
+      if (!state.editingPhotoTarget) return;
+      delete state.customPhotos[state.editingPhotoTarget];
+      savePhotosToStorage();
+      applyHeroPhoto();
+      renderCourts();
+      closePhotoModal();
+      showToast('Foto dikembalikan ke tampilan awal.');
+    }
+
+    function renderDirectoryTable() {
+      const tbody = document.getElementById('directory-table-body');
+      if (!tbody) return;
+
+      tbody.innerHTML = COURTS_DATA.map(c => `
+        <tr class="hover:bg-deeplake-50/80 dark:hover:bg-deeplake-800/40 transition-colors">
+          <td class="py-3.5 px-5 font-bold text-deeplake-900 dark:text-white">${c.name}</td>
+          <td class="py-3.5 px-5">
+            <span class="px-2.5 py-1 rounded-lg bg-cadet-500/15 text-cadet-700 dark:text-cadet-300 text-xs font-bold">${c.category}</span>
+          </td>
+          <td class="py-3.5 px-5 text-xs text-deeplake-600 dark:text-deeplake-200 max-w-xs">${c.location}</td>
+          <td class="py-3.5 px-5 text-xs font-semibold text-deeplake-800 dark:text-deeplake-100">${c.priceDisplay.join('<br/>')}</td>
+          <td class="py-3.5 px-5 font-mono text-xs font-bold text-deeplake-700 dark:text-deeplake-200">${c.phone}</td>
+          <td class="py-3.5 px-5 text-right">
+            <button type="button" onclick="selectCourtForBooking('${c.id}')" class="px-3 py-1.5 rounded-xl bg-brand-500 hover:bg-brand-600 text-white text-xs font-bold transition-colors">
+              Pesan
+            </button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function saveBookingsToStorage() {
+      try {
+        localStorage.setItem('playcourt_gp_bookings_v2', JSON.stringify(state.bookings));
+      } catch (e) {}
+    }
+
+    function savePhotosToStorage() {
+      try {
+        localStorage.setItem('playcourt_gp_photos_v2', JSON.stringify(state.customPhotos));
+      } catch (e) {
+        showToast('Ukuran foto terlalu besar untuk disimpan di browser.', 'error');
+      }
+    }
+
+    function saveCourtQrisToStorage() {
+      try {
+        localStorage.setItem('playcourt_gp_qris_v2', JSON.stringify(state.courtQrisBarcodes));
+      } catch (e) {
+        showToast('Gagal menyimpan gambar barcode QRIS.', 'error');
+      }
+    }
+
+    function saveOwnerPinsToStorage() {
+      try {
+        localStorage.setItem('playcourt_gp_owner_pins_v3', JSON.stringify(state.ownerPins));
+      } catch (e) {}
+    }
+
+    function loadStateFromStorage() {
+      try {
+        const savedBookings = localStorage.getItem('playcourt_gp_bookings_v2');
+        if (savedBookings) state.bookings = JSON.parse(savedBookings);
+
+        const savedPhotos = localStorage.getItem('playcourt_gp_photos_v2');
+        if (savedPhotos) state.customPhotos = JSON.parse(savedPhotos);
+
+        const savedQris = localStorage.getItem('playcourt_gp_qris_v2');
+        if (savedQris) state.courtQrisBarcodes = JSON.parse(savedQris);
+
+        const savedOwnerPins = localStorage.getItem('playcourt_gp_owner_pins_v3');
+        if (savedOwnerPins) {
+          state.ownerPins = { ...DEFAULT_OWNER_PINS, ...JSON.parse(savedOwnerPins) };
+        }
+      } catch (e) {}
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      if (menu) menu.classList.toggle('hidden');
+    }
+
+    window.onload = function () {
+      initTheme();
+      loadStateFromStorage();
+      initDates();
+      applyHeroPhoto();
+      populateBookingCourtSelect();
+      renderCourts();
+      handleBookingConfigChange();
+      renderDirectoryTable();
+      updateBookingBadge();
+      applyActiveRole('customer');
+    };
+  </script>
+</body>
+</html>
